@@ -15,6 +15,7 @@ use Rector\Doctrine\Dbal31\Rector\MethodCall\QueryBuilderExecuteToExecuteQueryOr
 use Rector\Doctrine\Dbal32\Rector\Identical\PlatformGetNameToInstanceofRector;
 use Rector\Doctrine\Dbal36\Rector\MethodCall\MigrateQueryBuilderResetQueryPartRector;
 use Rector\Doctrine\Dbal40\Rector\MethodCall\ChangeCompositeExpressionAddMultipleWithWithRector;
+use Rector\Doctrine\Dbal40\Rector\MethodCall\PdoParamTypeToParameterTypeRector;
 use Rector\Doctrine\Dbal40\Rector\StmtsAwareInterface\ExecuteQueryParamsToBindValueRector;
 use Rector\Doctrine\DoctrineFixture\Rector\MethodCall\AddGetReferenceTypeRector;
 use Rector\Doctrine\Orm214\Rector\Param\ReplaceLifecycleEventArgsByDedicatedEventArgsRector;
@@ -79,6 +80,7 @@ return RectorConfig::configure()
         // doctrine/dbal 4.0
         ChangeCompositeExpressionAddMultipleWithWithRector::class,
         ExecuteQueryParamsToBindValueRector::class,
+        PdoParamTypeToParameterTypeRector::class,
 
         // doctrine/doctrine-bundle 2.3 and 2.8
         AddAnnotationToRepositoryRector::class,
@@ -979,6 +981,57 @@ return RectorConfig::configure()
         ),
         new MethodCallRename('Doctrine\DBAL\Driver\DriverException', 'getErrorCode', 'getCode'),
     ], 'doctrine/dbal', '>=3.0')
+    ->withComposerBasedRule(RenameClassConstFetchRector::class, [
+        // @see https://github.com/doctrine/dbal/blob/3.10.x/UPGRADE.md#bc-break-removed-previously-deprecated-features
+        new RenameClassAndConstFetch('Doctrine\DBAL\Connection', 'TRANSACTION_READ_UNCOMMITTED', 'Doctrine\DBAL\TransactionIsolationLevel', 'READ_UNCOMMITTED'),
+        new RenameClassAndConstFetch('Doctrine\DBAL\Connection', 'TRANSACTION_READ_COMMITTED', 'Doctrine\DBAL\TransactionIsolationLevel', 'READ_COMMITTED'),
+        new RenameClassAndConstFetch('Doctrine\DBAL\Connection', 'TRANSACTION_REPEATABLE_READ', 'Doctrine\DBAL\TransactionIsolationLevel', 'REPEATABLE_READ'),
+        new RenameClassAndConstFetch('Doctrine\DBAL\Connection', 'TRANSACTION_SERIALIZABLE', 'Doctrine\DBAL\TransactionIsolationLevel', 'SERIALIZABLE'),
+        new RenameClassAndConstFetch('Doctrine\DBAL\Platforms\AbstractPlatform', 'DATE_INTERVAL_UNIT_SECOND', 'Doctrine\DBAL\Platforms\DateIntervalUnit', 'SECOND'),
+        new RenameClassAndConstFetch('Doctrine\DBAL\Platforms\AbstractPlatform', 'DATE_INTERVAL_UNIT_MINUTE', 'Doctrine\DBAL\Platforms\DateIntervalUnit', 'MINUTE'),
+        new RenameClassAndConstFetch('Doctrine\DBAL\Platforms\AbstractPlatform', 'DATE_INTERVAL_UNIT_HOUR', 'Doctrine\DBAL\Platforms\DateIntervalUnit', 'HOUR'),
+        new RenameClassAndConstFetch('Doctrine\DBAL\Platforms\AbstractPlatform', 'DATE_INTERVAL_UNIT_DAY', 'Doctrine\DBAL\Platforms\DateIntervalUnit', 'DAY'),
+        new RenameClassAndConstFetch('Doctrine\DBAL\Platforms\AbstractPlatform', 'DATE_INTERVAL_UNIT_WEEK', 'Doctrine\DBAL\Platforms\DateIntervalUnit', 'WEEK'),
+        new RenameClassAndConstFetch('Doctrine\DBAL\Platforms\AbstractPlatform', 'DATE_INTERVAL_UNIT_MONTH', 'Doctrine\DBAL\Platforms\DateIntervalUnit', 'MONTH'),
+        new RenameClassAndConstFetch('Doctrine\DBAL\Platforms\AbstractPlatform', 'DATE_INTERVAL_UNIT_QUARTER', 'Doctrine\DBAL\Platforms\DateIntervalUnit', 'QUARTER'),
+        new RenameClassAndConstFetch('Doctrine\DBAL\Platforms\AbstractPlatform', 'DATE_INTERVAL_UNIT_YEAR', 'Doctrine\DBAL\Platforms\DateIntervalUnit', 'YEAR'),
+        new RenameClassAndConstFetch('Doctrine\DBAL\Platforms\AbstractPlatform', 'TRIM_UNSPECIFIED', 'Doctrine\DBAL\Platforms\TrimMode', 'UNSPECIFIED'),
+        new RenameClassAndConstFetch('Doctrine\DBAL\Platforms\AbstractPlatform', 'TRIM_LEADING', 'Doctrine\DBAL\Platforms\TrimMode', 'LEADING'),
+        new RenameClassAndConstFetch('Doctrine\DBAL\Platforms\AbstractPlatform', 'TRIM_TRAILING', 'Doctrine\DBAL\Platforms\TrimMode', 'TRAILING'),
+        new RenameClassAndConstFetch('Doctrine\DBAL\Platforms\AbstractPlatform', 'TRIM_BOTH', 'Doctrine\DBAL\Platforms\TrimMode', 'BOTH'),
+    ], 'doctrine/dbal', '>=3.0')
+
+    // doctrine/dbal 3.1
+    ->withComposerBasedRule(RenameMethodRector::class, [
+        // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#bc-break-removed-connection_expr-and-connectiongetexpressionbuilder
+        new MethodCallRename('Doctrine\DBAL\Connection', 'getExpressionBuilder', 'createExpressionBuilder'),
+    ], 'doctrine/dbal', '>=3.1')
+
+    // doctrine/dbal 3.2
+    ->withComposerBasedRule(RenameMethodRector::class, [
+        // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#deprecated-comparatorcomparefromschema-toschema
+        new MethodCallRename('Doctrine\DBAL\Schema\Comparator', 'compare', 'compareSchemas'),
+    ], 'doctrine/dbal', '>=3.2')
+
+    // doctrine/dbal 3.5
+    ->withComposerBasedRule(RenameMethodRector::class, [
+        // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#deprecated-abstractschemamanager-schema-introspection-methods
+        new MethodCallRename('Doctrine\DBAL\Schema\AbstractSchemaManager', 'listTableDetails', 'introspectTable'),
+        new MethodCallRename('Doctrine\DBAL\Schema\AbstractSchemaManager', 'createSchema', 'introspectSchema'),
+        // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#bc-break-removed-table-methods
+        new MethodCallRename('Doctrine\DBAL\Schema\Table', 'changeColumn', 'modifyColumn'),
+    ], 'doctrine/dbal', '>=3.5')
+
+    // doctrine/dbal 3.6
+    ->withComposerBasedRule(RenameClassConstFetchRector::class, [
+        // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#bc-break-removed-connectionparam__array-constants
+        new RenameClassAndConstFetch(
+            'Doctrine\DBAL\Connection',
+            'PARAM_ASCII_STR_ARRAY',
+            'Doctrine\DBAL\ArrayParameterType',
+            'ASCII'
+        ),
+    ], 'doctrine/dbal', '>=3.6')
 
     // doctrine/orm 3.0
     ->withComposerBasedRule(RenameClassRector::class, [
@@ -1036,6 +1089,31 @@ return RectorConfig::configure()
         // @see https://github.com/doctrine/dbal/blob/4.0.x/UPGRADE.md#bc-break-removed-connection_schemamanager-and-connectiongetschemamanager
         new MethodCallRename('Doctrine\DBAL\Connection', 'getSchemaManager', 'createSchemaManager'),
     ], 'doctrine/dbal', '>=4.0')
+    ->withComposerBasedRule(RenameClassRector::class, [
+        // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#bc-break-removed-support-for-mysql-56-and-older
+        'Doctrine\DBAL\Platforms\MySQL57Platform' => 'Doctrine\DBAL\Platforms\MySQLPlatform',
+        'Doctrine\DBAL\Platforms\Keywords\MySQL57Keywords' => 'Doctrine\DBAL\Platforms\Keywords\MySQLKeywords',
+        // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#bc-break-removed-active-support-for-postgres-9
+        'Doctrine\DBAL\Platforms\PostgreSQL100Platform' => 'Doctrine\DBAL\Platforms\PostgreSQLPlatform',
+        'Doctrine\DBAL\Platforms\Keywords\PostgreSQL100Keywords' => 'Doctrine\DBAL\Platforms\Keywords\PostgreSQLKeywords',
+        // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#bc-break-removed-versioned-platform-classes-that-represent-the-lowest-supported-version
+        'Doctrine\DBAL\Platforms\PostgreSQL94Platform' => 'Doctrine\DBAL\Platforms\PostgreSQLPlatform',
+        'Doctrine\DBAL\Platforms\Keywords\PostgreSQL94Keywords' => 'Doctrine\DBAL\Platforms\Keywords\PostgreSQLKeywords',
+        'Doctrine\DBAL\Platforms\SQLServer2012Platform' => 'Doctrine\DBAL\Platforms\SQLServerPlatform',
+        'Doctrine\DBAL\Platforms\Keywords\SQLServer2012Keywords' => 'Doctrine\DBAL\Platforms\Keywords\SQLServerKeywords',
+        // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#bc-break-removed-support-for-mariadb-1042-and-older
+        'Doctrine\DBAL\Platforms\MariaDb1027Platform' => 'Doctrine\DBAL\Platforms\MariaDBPlatform',
+        'Doctrine\DBAL\Platforms\MariaDb1043Platform' => 'Doctrine\DBAL\Platforms\MariaDBPlatform',
+        'Doctrine\DBAL\Platforms\Keywords\MariaDb102Keywords' => 'Doctrine\DBAL\Platforms\Keywords\MariaDBKeywords',
+    ], 'doctrine/dbal', '>=4.0')
+
+    // doctrine/dbal 4.4
+    ->withComposerBasedRule(RenameMethodRector::class, [
+        // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#deprecated-abstractschemamanager-methods
+        new MethodCallRename('Doctrine\DBAL\Schema\AbstractSchemaManager', 'listTables', 'introspectTables'),
+        new MethodCallRename('Doctrine\DBAL\Schema\AbstractSchemaManager', 'listViews', 'introspectViews'),
+        new MethodCallRename('Doctrine\DBAL\Schema\AbstractSchemaManager', 'listSequences', 'introspectSequences'),
+    ], 'doctrine/dbal', '>=4.4')
 
     // doctrine/orm 2.9, the first version to ship mapping classes as PHP 8 attributes
     ->withComposerBasedRule(NestedAnnotationToAttributeRector::class, [
