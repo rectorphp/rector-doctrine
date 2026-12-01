@@ -21,6 +21,7 @@ use Rector\Doctrine\Orm214\Rector\Param\ReplaceLifecycleEventArgsByDedicatedEven
 use Rector\Doctrine\Orm28\Rector\MethodCall\IterateToToIterableRector;
 use Rector\Doctrine\Orm30\Rector\MethodCall\CastDoctrineExprToStringRector;
 use Rector\Doctrine\Orm30\Rector\MethodCall\SetParametersArrayToCollectionRector;
+use Rector\Doctrine\Orm36\Rector\MethodCall\ArbitraryJoinWithToOnRector;
 use Rector\Doctrine\Orm37\Rector\Attribute\DoctrineOrderByAttributeSortDirectionRector;
 use Rector\Doctrine\Orm37\Rector\MethodCall\DoctrineQueryBuilderSortDirectionRector;
 use Rector\Php80\Rector\Class_\AnnotationToAttributeRector;
@@ -86,6 +87,9 @@ return RectorConfig::configure()
 
         // doctrine/data-fixtures 1.6
         AddGetReferenceTypeRector::class,
+
+        // doctrine/orm 3.6
+        ArbitraryJoinWithToOnRector::class,
 
         // doctrine/orm 3.7
         DoctrineQueryBuilderSortDirectionRector::class,
@@ -983,6 +987,8 @@ return RectorConfig::configure()
     // doctrine/orm 3.0
     ->withComposerBasedRule(RenameClassRector::class, [
         'Doctrine\ORM\ORMException' => 'Doctrine\ORM\Exception\ORMException',
+        // @see https://github.com/doctrine/orm/blob/3.0.x/UPGRADE.md#bc-break-removed-doctrineormmappingclassmetadatainfo-class
+        'Doctrine\ORM\Mapping\ClassMetadataInfo' => 'Doctrine\ORM\Mapping\ClassMetadata',
     ], 'doctrine/orm', '>=3.0')
 
     // doctrine/dbal 4.0
