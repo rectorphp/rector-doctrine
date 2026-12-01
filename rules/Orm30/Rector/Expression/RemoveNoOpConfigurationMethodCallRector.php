@@ -9,6 +9,7 @@ use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node\Stmt\Expression;
 use PhpParser\NodeVisitor;
 use PHPStan\Type\ObjectType;
+use Rector\DeadCode\SideEffect\SideEffectNodeDetector;
 use Rector\Rector\AbstractRector;
 use Rector\RuleDoc\CodeSample\CodeSample;
 use Rector\RuleDoc\RuleDefinition;
@@ -25,6 +26,11 @@ final class RemoveNoOpConfigurationMethodCallRector extends AbstractRector imple
      * @var string[]
      */
     private const array NO_OP_METHODS = ['setLazyGhostObjectEnabled', 'setRejectIdCollisionInIdentityMap'];
+
+    public function __construct(
+        private readonly SideEffectNodeDetector $sideEffectNodeDetector
+    ) {
+    }
 
     public function getRuleDefinition(): RuleDefinition
     {
@@ -85,6 +91,13 @@ CODE_SAMPLE
 
         if (! $this->isObjectType($methodCall->var, new ObjectType('Doctrine\ORM\Configuration'))) {
             return null;
+        }
+
+        // keep calls whose arguments have side effects, e.g. setProxyDir($this->createDir())
+        foreach ($methodCall->getArgs() as $arg) {
+            if ($this->sideEffectNodeDetector->detect($arg->value)) {
+                return null;
+            }
         }
 
         return NodeVisitor::REMOVE_NODE;
