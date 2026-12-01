@@ -18,6 +18,9 @@ use Rector\Doctrine\Dbal40\Rector\MethodCall\ChangeCompositeExpressionAddMultipl
 use Rector\Doctrine\Dbal40\Rector\MethodCall\PdoParamTypeToParameterTypeRector;
 use Rector\Doctrine\Dbal40\Rector\StmtsAwareInterface\ExecuteQueryParamsToBindValueRector;
 use Rector\Doctrine\DoctrineFixture\Rector\MethodCall\AddGetReferenceTypeRector;
+use Rector\Doctrine\Odm21\Rector\Attribute\MappingTypeDeprecatedNameRector;
+use Rector\Doctrine\Odm21\Rector\Class_\IdGeneratorParentToInterfaceRector;
+use Rector\Doctrine\Odm22\Rector\MethodCall\AggregationBuilderExecuteToGetAggregationRector;
 use Rector\Doctrine\Orm214\Rector\Param\ReplaceLifecycleEventArgsByDedicatedEventArgsRector;
 use Rector\Doctrine\Orm28\Rector\MethodCall\IterateToToIterableRector;
 use Rector\Doctrine\Orm30\Rector\MethodCall\CastDoctrineExprToStringRector;
@@ -39,6 +42,7 @@ use Rector\Renaming\Rector\Name\RenameClassRector;
 use Rector\Renaming\ValueObject\MethodCallRename;
 use Rector\Renaming\ValueObject\RenameAttribute;
 use Rector\Renaming\ValueObject\RenameClassAndConstFetch;
+use Rector\Renaming\ValueObject\RenameClassConstFetch;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamTypeDeclarationRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddReturnTypeDeclarationRector;
 use Rector\TypeDeclaration\ValueObject\AddParamTypeDeclaration;
@@ -96,6 +100,11 @@ return RectorConfig::configure()
         // doctrine/orm 3.7
         DoctrineQueryBuilderSortDirectionRector::class,
         DoctrineOrderByAttributeSortDirectionRector::class,
+
+        // doctrine/mongodb-odm 2.1 and 2.2
+        IdGeneratorParentToInterfaceRector::class,
+        MappingTypeDeprecatedNameRector::class,
+        AggregationBuilderExecuteToGetAggregationRector::class,
     ])
 
     // doctrine/data-fixtures 1.7
@@ -521,6 +530,22 @@ return RectorConfig::configure()
             'Doctrine\ODM\MongoDB\Mapping\Attribute\View',
         ),
     ], 'doctrine/mongodb-odm', '>=2.16')
+    ->withComposerBasedRule(RenameClassRector::class, [
+        'Doctrine\ODM\MongoDB\Mapping\Annotations\EncryptQuery' => 'Doctrine\ODM\MongoDB\Mapping\EncryptQuery',
+    ], 'doctrine/mongodb-odm', '>=2.16 <5.0')
+
+    // doctrine/mongodb-odm 2.1
+    ->withComposerBasedRule(RenameClassConstFetchRector::class, [
+        new RenameClassConstFetch('Doctrine\ODM\MongoDB\Types\Type', 'BOOLEAN', 'BOOL'),
+        new RenameClassConstFetch('Doctrine\ODM\MongoDB\Types\Type', 'INTEGER', 'INT'),
+        new RenameClassConstFetch('Doctrine\ODM\MongoDB\Types\Type', 'INTID', 'INT'),
+    ], 'doctrine/mongodb-odm', '>=2.1 <5.0')
+
+    // doctrine/mongodb-odm 2.2
+    ->withComposerBasedRule(RenameClassRector::class, [
+        'Doctrine\ODM\MongoDB\Aggregation\Stage\Match' => 'Doctrine\ODM\MongoDB\Aggregation\Stage\MatchStage',
+        'Doctrine\ODM\MongoDB\Aggregation\Stage\GraphLookup\Match' => 'Doctrine\ODM\MongoDB\Aggregation\Stage\GraphLookup\MatchStage',
+    ], 'doctrine/mongodb-odm', '>=2.2 <4.0')
 
     // doctrine/orm 2.19
     ->withComposerBasedRule(RenameClassConstFetchRector::class, [
