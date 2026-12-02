@@ -17,13 +17,18 @@ use Rector\Doctrine\Dbal211\Rector\MethodCall\ReplaceFetchAllMethodCallRector;
 use Rector\Doctrine\Dbal213\Rector\MethodCall\StatementExecuteToExecuteQueryOrExecuteStatementRector;
 use Rector\Doctrine\Dbal31\Rector\MethodCall\QueryBuilderExecuteToExecuteQueryOrExecuteStatementRector;
 use Rector\Doctrine\Dbal32\Rector\Identical\PlatformGetNameToInstanceofRector;
+use Rector\Doctrine\Dbal34\Rector\MethodCall\DateIntervalIntToNumericStringRector;
 use Rector\Doctrine\Dbal36\Rector\MethodCall\MigrateQueryBuilderResetQueryPartRector;
 use Rector\Doctrine\Dbal40\Rector\MethodCall\ChangeCompositeExpressionAddMultipleWithWithRector;
 use Rector\Doctrine\Dbal40\Rector\MethodCall\PdoParamTypeToParameterTypeRector;
 use Rector\Doctrine\Dbal40\Rector\StmtsAwareInterface\ExecuteQueryParamsToBindValueRector;
+use Rector\Doctrine\Dbal45\Rector\New_\ColumnTypeInstanceToTypeNameRector;
 use Rector\Doctrine\DoctrineFixture\Rector\MethodCall\AddGetReferenceTypeRector;
+use Rector\Doctrine\EventManager12\Rector\MethodCall\GetListenersToGetAllListenersRector;
+use Rector\Doctrine\FixturesBundle30\Rector\Class_\AddDependentFixtureInterfaceRector;
 use Rector\Doctrine\Odm21\Rector\Attribute\MappingTypeDeprecatedNameRector;
 use Rector\Doctrine\Odm21\Rector\Class_\IdGeneratorParentToInterfaceRector;
+use Rector\Doctrine\Odm217\Rector\Class_\RemoveCollectionPerClassInheritanceTypeRector;
 use Rector\Doctrine\Odm22\Rector\MethodCall\AggregationBuilderExecuteToGetAggregationRector;
 use Rector\Doctrine\Orm210\Rector\Expression\TransactionalToWrapInTransactionRector;
 use Rector\Doctrine\Orm213\Rector\MethodCall\SplitDeleteUpdateAliasArgRector;
@@ -139,6 +144,13 @@ return RectorConfig::configure()
         SplitDeleteUpdateAliasArgRector::class,
         MappingArrayAccessToPropertyFetchRector::class,
         TypedExpressionToExpressionWithReturnTypeRector::class,
+
+        // doctrine/mongodb-odm 2.17, doctrine/doctrine-fixtures-bundle 3.0, doctrine/event-manager 1.2 and doctrine/dbal 3.4 and 4.5
+        RemoveCollectionPerClassInheritanceTypeRector::class,
+        AddDependentFixtureInterfaceRector::class,
+        GetListenersToGetAllListenersRector::class,
+        DateIntervalIntToNumericStringRector::class,
+        ColumnTypeInstanceToTypeNameRector::class,
     ])
 
     // doctrine/data-fixtures 1.7
