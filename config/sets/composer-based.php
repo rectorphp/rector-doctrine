@@ -36,12 +36,14 @@ use Rector\Doctrine\Orm214\Rector\Param\ReplaceLifecycleEventArgsByDedicatedEven
 use Rector\Doctrine\Orm214\Rector\StaticCall\EntityManagerCreateToConstructorRector;
 use Rector\Doctrine\Orm27\Rector\MethodCall\UseResultCacheToEnableResultCacheRector;
 use Rector\Doctrine\Orm28\Rector\MethodCall\IterateToToIterableRector;
+use Rector\Doctrine\Orm30\Rector\Attribute\OneToOneAndIndexPositionalArgsToNamedArgsRector;
 use Rector\Doctrine\Orm30\Rector\Expression\RemoveNoOpConfigurationMethodCallRector;
 use Rector\Doctrine\Orm30\Rector\MethodCall\CastDoctrineExprToStringRector;
 use Rector\Doctrine\Orm30\Rector\MethodCall\SetParametersArrayToCollectionRector;
 use Rector\Doctrine\Orm31\Rector\ArrayDimFetch\MappingArrayAccessToPropertyFetchRector;
 use Rector\Doctrine\Orm36\Rector\MethodCall\ArbitraryJoinWithToOnRector;
 use Rector\Doctrine\Orm36\Rector\Property\ColumnDefaultStringToDefaultExpressionRector;
+use Rector\Doctrine\Orm36\Rector\Property\RemoveNullableFromPrimaryKeyJoinColumnRector;
 use Rector\Doctrine\Orm37\Rector\Attribute\DoctrineOrderByAttributeSortDirectionRector;
 use Rector\Doctrine\Orm37\Rector\MethodCall\DoctrineQueryBuilderSortDirectionRector;
 use Rector\Doctrine\Orm37\Rector\MethodCall\RemoveNullLockModeFromRepositoryFindRector;
@@ -151,6 +153,10 @@ return RectorConfig::configure()
         GetListenersToGetAllListenersRector::class,
         DateIntervalIntToNumericStringRector::class,
         ColumnTypeInstanceToTypeNameRector::class,
+
+        // doctrine/orm 3.0 and 3.6 mapping attributes
+        OneToOneAndIndexPositionalArgsToNamedArgsRector::class,
+        RemoveNullableFromPrimaryKeyJoinColumnRector::class,
     ])
 
     // doctrine/data-fixtures 1.7
