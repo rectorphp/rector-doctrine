@@ -10,6 +10,7 @@ use PHPStan\Type\VoidType;
 use Rector\Config\RectorConfig;
 use Rector\Doctrine\Bundle210\Rector\Class_\EventSubscriberInterfaceToAttributeRector;
 use Rector\Doctrine\Bundle230\Rector\Class_\AddAnnotationToRepositoryRector;
+use Rector\Doctrine\Collection17\Rector\MethodCall\CriteriaFirstResultNullToZeroRector;
 use Rector\Doctrine\Collection22\Rector\CriteriaOrderingConstantsDeprecationRector;
 use Rector\Doctrine\Collection31\Rector\MethodCall\CriteriaOrderToSortDirectionRector;
 use Rector\Doctrine\Dbal211\Rector\MethodCall\ExtractArrayArgOnQueryBuilderSelectRector;
@@ -86,6 +87,9 @@ return RectorConfig::configure()
         ReplaceLifecycleEventArgsByDedicatedEventArgsRector::class,
         SetParametersArrayToCollectionRector::class,
         CastDoctrineExprToStringRector::class,
+
+        // doctrine/collections 1.7
+        CriteriaFirstResultNullToZeroRector::class,
 
         // doctrine/collections 2.2
         CriteriaOrderingConstantsDeprecationRector::class,
