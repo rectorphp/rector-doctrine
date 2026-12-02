@@ -55,7 +55,11 @@ final readonly class ShortClassExpander
             return $resolvedType->getFullyQualifiedName();
         }
 
-        // probably tested class
+        // unknown class: a short name resolves relative to the current namespace, as PHP and Doctrine do
+        if ($scope->getNamespace() !== null && ! str_contains($targetEntity, '\\')) {
+            return $namespacedTargetEntity;
+        }
+
         return $targetEntity;
     }
 
