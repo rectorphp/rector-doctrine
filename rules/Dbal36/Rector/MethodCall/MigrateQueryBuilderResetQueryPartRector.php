@@ -6,8 +6,9 @@ namespace Rector\Doctrine\Dbal36\Rector\MethodCall;
 
 use PhpParser\Node;
 use PhpParser\Node\Arg;
+use PhpParser\Node\Expr;
+use PhpParser\Node\Expr\Array_;
 use PhpParser\Node\Expr\MethodCall;
-use PhpParser\Node\Identifier;
 use PhpParser\Node\Scalar\String_;
 use PHPStan\Reflection\MethodReflection;
 use PHPStan\Type\ObjectType;
@@ -56,7 +57,7 @@ final class MigrateQueryBuilderResetQueryPartRector extends AbstractRector imple
     public function getRuleDefinition(): RuleDefinition
     {
         return new RuleDefinition(
-            'Change QueryBuilder::resetQueryPart() to $queryBuilder->reset*()',
+            'Change QueryBuilder::resetQueryPart() and resetQueryParts() to $queryBuilder->reset*()',
             [
                 new CodeSample(
                     <<<'CODE_SAMPLE'
@@ -69,6 +70,7 @@ class SomeRepository
         $queryBuilder->resetQueryPart('groupBy');
         $queryBuilder->resetQueryPart('having');
         $queryBuilder->resetQueryPart('orderBy');
+        $queryBuilder->resetQueryParts(['where', 'orderBy']);
     }
 }
 CODE_SAMPLE
@@ -83,6 +85,7 @@ class SomeRepository
         $queryBuilder->resetGroupBy();
         $queryBuilder->resetHaving();
         $queryBuilder->resetOrderBy();
+        $queryBuilder->resetWhere()->resetOrderBy();
     }
 }
 CODE_SAMPLE
@@ -96,7 +99,7 @@ CODE_SAMPLE
      */
     public function refactor(Node $node): ?Node
     {
-        if (! $this->isName($node->name, 'resetQueryPart')) {
+        if (! $this->isNames($node->name, ['resetQueryPart', 'resetQueryParts'])) {
             return null;
         }
 
@@ -116,25 +119,44 @@ CODE_SAMPLE
         /** @var Arg $firstArgument */
         $firstArgument = $args[0];
         $argValue = $firstArgument->value;
-        if (! $argValue instanceof String_) {
+
+        if ($this->isName($node->name, 'resetQueryPart')) {
+            return $argValue instanceof String_ ? $this->createResetCall($node->var, $argValue->value) : null;
+        }
+
+        // resetQueryParts(['where', 'orderBy']) => resetWhere()->resetOrderBy()
+        if (! $argValue instanceof Array_ || $argValue->items === []) {
             return null;
         }
 
-        $queryPartName = $argValue->value;
+        $resetCall = $node->var;
+        foreach ($argValue->items as $item) {
+            if (! $item->value instanceof String_) {
+                return null;
+            }
+
+            $resetCall = $this->createResetCall($resetCall, $item->value->value);
+            if (! $resetCall instanceof MethodCall) {
+                return null;
+            }
+        }
+
+        return $resetCall;
+    }
+
+    private function createResetCall(Expr $queryBuilderExpr, string $queryPartName): ?MethodCall
+    {
         if ($queryPartName === 'distinct') {
-            $node->name = new Identifier('distinct');
-            $node->args = [$this->nodeFactory->createArg($this->nodeFactory->createFalse())];
-            return $node;
+            return new MethodCall($queryBuilderExpr, 'distinct', [
+                $this->nodeFactory->createArg($this->nodeFactory->createFalse()),
+            ]);
         }
 
-        if (isset(self::PART_TO_METHOD_MAP[$queryPartName])) {
-            $newMethodName = self::PART_TO_METHOD_MAP[$queryPartName];
-            $node->name = new Identifier($newMethodName);
-            $node->args = [];
-            return $node;
+        if (! isset(self::PART_TO_METHOD_MAP[$queryPartName])) {
+            return null;
         }
 
-        return null;
+        return new MethodCall($queryBuilderExpr, self::PART_TO_METHOD_MAP[$queryPartName]);
     }
 
     /**
