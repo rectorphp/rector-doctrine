@@ -405,9 +405,13 @@ return RectorConfig::configure()
         new MethodCallRename('Doctrine\ORM\Event\PreFlushEventArgs', 'getEntityManager', 'getObjectManager'),
         // @see https://github.com/doctrine/orm/pull/9906
         new MethodCallRename('Doctrine\ORM\Event\LifecycleEventArgs', 'getEntity', 'getObject'),
+    ], 'doctrine/orm', '>=2.13')
+
+    // doctrine/dbal 2.13.1
+    ->withComposerBasedRule(RenameMethodRector::class, [
         // @see https://github.com/doctrine/dbal/pull/4580
         new MethodCallRename('Doctrine\DBAL\Statement', 'execute', 'executeQuery'),
-    ], 'doctrine/orm', '>=2.13')
+    ], 'doctrine/dbal', '>=2.13.1')
 
     // doctrine/mongodb-odm 2.16
     ->withComposerBasedRule(RenameAttributeRector::class, [
@@ -1096,6 +1100,8 @@ return RectorConfig::configure()
     ->withComposerBasedRule(RenameMethodRector::class, [
         // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#bc-break-removed-connection_expr-and-connectiongetexpressionbuilder
         new MethodCallRename('Doctrine\DBAL\Connection', 'getExpressionBuilder', 'createExpressionBuilder'),
+        // @see https://github.com/doctrine/dbal/blob/4.0.x/UPGRADE.md#bc-break-removed-connection_schemamanager-and-connectiongetschemamanager
+        new MethodCallRename('Doctrine\DBAL\Connection', 'getSchemaManager', 'createSchemaManager'),
     ], 'doctrine/dbal', '>=3.1')
 
     // doctrine/dbal 3.2
@@ -1122,6 +1128,8 @@ return RectorConfig::configure()
             'Doctrine\DBAL\ArrayParameterType',
             'ASCII'
         ),
+        new RenameClassAndConstFetch('Doctrine\DBAL\Connection', 'PARAM_STR_ARRAY', 'Doctrine\DBAL\ArrayParameterType', 'STRING'),
+        new RenameClassAndConstFetch('Doctrine\DBAL\Connection', 'PARAM_INT_ARRAY', 'Doctrine\DBAL\ArrayParameterType', 'INTEGER'),
     ], 'doctrine/dbal', '>=3.6')
 
     // doctrine/orm 3.0
@@ -1132,33 +1140,6 @@ return RectorConfig::configure()
     ], 'doctrine/orm', '>=3.0')
 
     // doctrine/dbal 4.0
-    ->withComposerBasedRule(RenameClassConstFetchRector::class, [
-        // @see https://github.com/doctrine/dbal/blob/4.0.x/UPGRADE.md#bc-break-removed-connectionparam__array-constants
-        new RenameClassAndConstFetch(
-            'Doctrine\DBAL\Connection',
-            'PARAM_STR_ARRAY',
-            'Doctrine\DBAL\ArrayParameterType',
-            'STRING'
-        ),
-    ], 'doctrine/dbal', '>=4.0')
-    ->withComposerBasedRule(RenameClassConstFetchRector::class, [
-        // @see https://github.com/doctrine/dbal/blob/4.0.x/UPGRADE.md#bc-break-removed-connectionparam__array-constants
-        new RenameClassAndConstFetch(
-            'Doctrine\DBAL\Connection',
-            'PARAM_INT_ARRAY',
-            'Doctrine\DBAL\ArrayParameterType',
-            'INTEGER'
-        ),
-    ], 'doctrine/dbal', '>=4.0')
-    ->withComposerBasedRule(RenameClassConstFetchRector::class, [
-        // @see https://github.com/doctrine/dbal/blob/4.4.x/UPGRADE.md#bc-break-removed-array-and-object-column-types
-        new RenameClassAndConstFetch(
-            'Doctrine\\DBAL\\Types\\Types',
-            'ARRAY',
-            'Doctrine\\DBAL\\Types\\Types',
-            'SIMPLE_ARRAY'
-        ),
-    ], 'doctrine/dbal', '>=4.0')
     ->withComposerBasedRule(RenameClassRector::class, [
         // @see https://github.com/doctrine/dbal/blob/4.0.x/UPGRADE.md#bc-break-renamed-sqlite-platform-classes
         'Doctrine\DBAL\Platforms\SqlitePlatform' => 'Doctrine\DBAL\Platforms\SQLitePlatform',
@@ -1177,10 +1158,6 @@ return RectorConfig::configure()
         new MethodCallRename('Doctrine\DBAL\Configuration', 'getResultCacheImpl', 'getResultCache'),
         new MethodCallRename('Doctrine\DBAL\QueryCacheProfile', 'setResultCacheDriver', 'setResultCache'),
         new MethodCallRename('Doctrine\DBAL\QueryCacheProfile', 'getResultCacheDriver', 'getResultCache'),
-    ], 'doctrine/dbal', '>=4.0')
-    ->withComposerBasedRule(RenameMethodRector::class, [
-        // @see https://github.com/doctrine/dbal/blob/4.0.x/UPGRADE.md#bc-break-removed-connection_schemamanager-and-connectiongetschemamanager
-        new MethodCallRename('Doctrine\DBAL\Connection', 'getSchemaManager', 'createSchemaManager'),
     ], 'doctrine/dbal', '>=4.0')
     ->withComposerBasedRule(RenameClassRector::class, [
         // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#bc-break-removed-support-for-mysql-56-and-older
