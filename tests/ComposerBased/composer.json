@@ -1,11 +1,12 @@
 {
     "require": {
-        "doctrine/orm": "^3.5",
+        "doctrine/orm": "^3.7",
         "doctrine/dbal": "^4.4",
         "doctrine/mongodb-odm": "^2.16",
         "doctrine/data-fixtures": "^2.0",
-        "doctrine/persistence": "^1.3",
+        "doctrine/persistence": "^3.1",
         "doctrine/doctrine-bundle": "^1.12.3",
-        "doctrine/collections": "^3.1"
+        "doctrine/collections": "^3.1",
+        "doctrine/migrations": "^2.0"
     }
 }

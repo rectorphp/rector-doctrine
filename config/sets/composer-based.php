@@ -188,6 +188,32 @@ return RectorConfig::configure()
         new MethodCallRename('Doctrine\Persistence\Event\LifecycleEventArgs', 'getEntity', 'getObject'),
     ], 'doctrine/persistence', '>=1.3')
 
+    // doctrine/persistence 1.3, ORM own mapping drivers removed in ORM 3.0
+    ->withComposerBasedRule(RenameClassRector::class, [
+        // @see https://github.com/doctrine/orm/blob/3.8.x/UPGRADE.md#bc-break-remove-staticphpdriver-and-driverchain
+        'Doctrine\ORM\Mapping\Driver\DriverChain' => 'Doctrine\Persistence\Mapping\Driver\MappingDriverChain',
+        'Doctrine\ORM\Mapping\Driver\StaticPHPDriver' => 'Doctrine\Persistence\Mapping\Driver\StaticPHPDriver',
+    ], 'doctrine/persistence', '>=1.3')
+
+    // doctrine/persistence 2.4, ORM ReflectionEnumProperty deprecated in ORM 3.1
+    ->withComposerBasedRule(RenameClassRector::class, [
+        // @see https://github.com/doctrine/orm/blob/3.8.x/UPGRADE.md#deprecate-doctrineormmappingreflectionenumproperty
+        'Doctrine\ORM\Mapping\ReflectionEnumProperty' => 'Doctrine\Persistence\Reflection\EnumReflectionProperty',
+    ], 'doctrine/persistence', '>=2.4')
+
+    // doctrine/persistence 3.1, removed in 4.0
+    ->withComposerBasedRule(RenameClassRector::class, [
+        // @see https://github.com/doctrine/persistence/blob/4.2.x/UPGRADE.md#deprecated-runtimepublicreflectionproperty
+        'Doctrine\Persistence\Reflection\RuntimePublicReflectionProperty' => 'Doctrine\Persistence\Reflection\RuntimeReflectionProperty',
+        'Doctrine\Persistence\Reflection\TypedNoDefaultRuntimePublicReflectionProperty' => 'Doctrine\Persistence\Reflection\TypedNoDefaultReflectionProperty',
+    ], 'doctrine/persistence', '>=3.1')
+
+    // doctrine/doctrine-bundle 1.11, removed in 2.0
+    ->withComposerBasedRule(RenameClassRector::class, [
+        // @see https://github.com/doctrine/DoctrineBundle/blob/2.0.0/UPGRADE-1.11.md#mapping
+        'Doctrine\Bundle\DoctrineBundle\Mapping\ContainerAwareEntityListenerResolver' => 'Doctrine\Bundle\DoctrineBundle\Mapping\ContainerEntityListenerResolver',
+    ], 'doctrine/doctrine-bundle', '>=1.11')
+
     // doctrine/doctrine-bundle 1.12.3, entity manager specific registry methods and RegistryInterface alias removed in 2.0
     ->withComposerBasedRule(RenameClassRector::class, [
         'Symfony\Bridge\Doctrine\RegistryInterface' => 'Doctrine\Persistence\ManagerRegistry',
@@ -395,6 +421,20 @@ return RectorConfig::configure()
         new MethodCallRename('Doctrine\DBAL\Result', 'fetchAll', 'fetchAllAssociative'),
     ], 'doctrine/dbal', '>=2.11')
 
+    // doctrine/orm 2.11
+    ->withComposerBasedRule(RenameMethodRector::class, [
+        // @see https://github.com/doctrine/orm/blob/2.20.x/UPGRADE.md#rename-abstractidgeneratorgenerate-to-generateid
+        new MethodCallRename('Doctrine\ORM\Id\AbstractIdGenerator', 'generate', 'generateId'),
+    ], 'doctrine/orm', '>=2.11')
+    ->withComposerBasedRule(AddParamTypeDeclarationRector::class, [
+        new AddParamTypeDeclaration(
+            'Doctrine\ORM\Id\AbstractIdGenerator',
+            'generateId',
+            0,
+            new ObjectType('Doctrine\ORM\EntityManagerInterface')
+        ),
+    ], 'doctrine/orm', '>=2.11')
+
     // doctrine/orm 2.13
     ->withComposerBasedRule(RenameClassRector::class, [
         // @see https://github.com/doctrine/orm/pull/9906
@@ -417,7 +457,17 @@ return RectorConfig::configure()
         new MethodCallRename('Doctrine\ORM\Event\PreFlushEventArgs', 'getEntityManager', 'getObjectManager'),
         // @see https://github.com/doctrine/orm/pull/9906
         new MethodCallRename('Doctrine\ORM\Event\LifecycleEventArgs', 'getEntity', 'getObject'),
+        // @see https://github.com/doctrine/orm/blob/2.20.x/UPGRADE.md#prepare-split-of-output-walkers-and-tree-walkers
+        new MethodCallRename('Doctrine\ORM\Query\TreeWalkerAdapter', '_getQueryComponents', 'getQueryComponents'),
     ], 'doctrine/orm', '>=2.13')
+
+    // doctrine/orm 2.14
+    ->withComposerBasedRule(RenameClassRector::class, [
+        // @see https://github.com/doctrine/orm/blob/2.20.x/UPGRADE.md#deprecated-doctrineormproxyproxy-interface
+        'Doctrine\ORM\Proxy\Proxy' => 'Doctrine\Persistence\Proxy',
+        // @see https://github.com/doctrine/orm/blob/3.8.x/UPGRADE.md#bc-break-removed-annotationdriver
+        'Doctrine\ORM\Mapping\Annotation' => 'Doctrine\ORM\Mapping\MappingAttribute',
+    ], 'doctrine/orm', '>=2.14')
 
     // doctrine/mongodb-odm 2.16
     ->withComposerBasedRule(RenameAttributeRector::class, [
@@ -1108,6 +1158,8 @@ return RectorConfig::configure()
         new MethodCallRename('Doctrine\DBAL\Connection', 'getExpressionBuilder', 'createExpressionBuilder'),
         // @see https://github.com/doctrine/dbal/blob/4.0.x/UPGRADE.md#bc-break-removed-connection_schemamanager-and-connectiongetschemamanager
         new MethodCallRename('Doctrine\DBAL\Connection', 'getSchemaManager', 'createSchemaManager'),
+        // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#deprecated-schema--and-namespace-related-methods
+        new MethodCallRename('Doctrine\DBAL\Schema\AbstractSchemaManager', 'listNamespaceNames', 'listSchemaNames'),
     ], 'doctrine/dbal', '>=3.1')
 
     // doctrine/dbal 3.2
@@ -1115,6 +1167,21 @@ return RectorConfig::configure()
         // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#deprecated-comparatorcomparefromschema-toschema
         new MethodCallRename('Doctrine\DBAL\Schema\Comparator', 'compare', 'compareSchemas'),
     ], 'doctrine/dbal', '>=3.2')
+
+    // doctrine/dbal 3.3
+    ->withComposerBasedRule(RenameMethodRector::class, [
+        // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#deprecate-accessors-for-the-native-connection-in-favor-of-getnativeconnection
+        new MethodCallRename('Doctrine\DBAL\Driver\PDO\Connection', 'getWrappedConnection', 'getNativeConnection'),
+        new MethodCallRename('Doctrine\DBAL\Driver\PDO\SQLSrv\Connection', 'getWrappedConnection', 'getNativeConnection'),
+        new MethodCallRename('Doctrine\DBAL\Driver\Mysqli\Connection', 'getWrappedResourceHandle', 'getNativeConnection'),
+    ], 'doctrine/dbal', '>=3.3')
+
+    // doctrine/dbal 3.4
+    ->withComposerBasedRule(RenameMethodRector::class, [
+        // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#deprecated-sqliteplatformgettinyinttypedeclarationsql-and-getmediuminttypedeclarationsql-methods
+        new MethodCallRename('Doctrine\DBAL\Platforms\SqlitePlatform', 'getTinyIntTypeDeclarationSQL', 'getSmallIntTypeDeclarationSQL'),
+        new MethodCallRename('Doctrine\DBAL\Platforms\SqlitePlatform', 'getMediumIntTypeDeclarationSQL', 'getIntegerTypeDeclarationSQL'),
+    ], 'doctrine/dbal', '>=3.4')
 
     // doctrine/dbal 3.5
     ->withComposerBasedRule(RenameMethodRector::class, [
@@ -1144,6 +1211,22 @@ return RectorConfig::configure()
         // @see https://github.com/doctrine/orm/blob/3.0.x/UPGRADE.md#bc-break-removed-doctrineormmappingclassmetadatainfo-class
         'Doctrine\ORM\Mapping\ClassMetadataInfo' => 'Doctrine\ORM\Mapping\ClassMetadata',
     ], 'doctrine/orm', '>=3.0')
+    // the argument is ignored since 3.0, but still flushes only the given entities on 2.x
+    ->withComposerBasedRule(ArgumentRemoverRector::class, [
+        // @see https://github.com/doctrine/orm/blob/3.8.x/UPGRADE.md#bc-break-removed-ability-to-partially-flushcommit-entity-manager-and-unit-of-work
+        new ArgumentRemover('Doctrine\ORM\EntityManagerInterface', 'flush', 0, null),
+    ], 'doctrine/orm', '>=3.0')
+
+    // doctrine/orm 3.7
+    ->withComposerBasedRule(RenameClassConstFetchRector::class, [
+        // @see https://github.com/doctrine/orm/blob/3.8.x/UPGRADE.md#deprecated-paginatorhint_enable_distinct
+        new RenameClassAndConstFetch(
+            'Doctrine\ORM\Tools\Pagination\Paginator',
+            'HINT_ENABLE_DISTINCT',
+            'Doctrine\ORM\Tools\Pagination\PaginatorInterface',
+            'HINT_ENABLE_DISTINCT'
+        ),
+    ], 'doctrine/orm', '>=3.7')
 
     // doctrine/dbal 4.0
     ->withComposerBasedRule(RenameClassRector::class, [
@@ -1183,13 +1266,40 @@ return RectorConfig::configure()
         'Doctrine\DBAL\Platforms\Keywords\MariaDb102Keywords' => 'Doctrine\DBAL\Platforms\Keywords\MariaDBKeywords',
     ], 'doctrine/dbal', '>=4.0')
 
+    // doctrine/dbal 4.3
+    ->withComposerBasedRule(RenameMethodRector::class, [
+        // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#deprecated-tableremoveforeignkey-and-removeuniqueconstraint
+        new MethodCallRename('Doctrine\DBAL\Schema\Table', 'removeForeignKey', 'dropForeignKey'),
+        new MethodCallRename('Doctrine\DBAL\Schema\Table', 'removeUniqueConstraint', 'dropUniqueConstraint'),
+    ], 'doctrine/dbal', '>=4.3')
+
     // doctrine/dbal 4.4
     ->withComposerBasedRule(RenameMethodRector::class, [
         // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#deprecated-abstractschemamanager-methods
         new MethodCallRename('Doctrine\DBAL\Schema\AbstractSchemaManager', 'listTables', 'introspectTables'),
         new MethodCallRename('Doctrine\DBAL\Schema\AbstractSchemaManager', 'listViews', 'introspectViews'),
         new MethodCallRename('Doctrine\DBAL\Schema\AbstractSchemaManager', 'listSequences', 'introspectSequences'),
+        // @see https://github.com/doctrine/dbal/blob/4.6.x/UPGRADE.md#deprecated-sequence-features
+        new MethodCallRename('Doctrine\DBAL\Schema\Sequence', 'getCache', 'getCacheSize'),
     ], 'doctrine/dbal', '>=4.4')
+
+    // doctrine/migrations 1.8, Doctrine\DBAL\Migrations namespace removed in 2.0
+    ->withComposerBasedRule(RenameClassRector::class, [
+        // @see https://github.com/doctrine/migrations/blob/3.10.x/UPGRADE.md#bc-break-moved-doctrinedbalmigrations-to-doctrinemigrations
+        'Doctrine\DBAL\Migrations\AbstractMigration' => 'Doctrine\Migrations\AbstractMigration',
+    ], 'doctrine/migrations', '>=1.8')
+    ->withComposerBasedRule(AddReturnTypeDeclarationRector::class, [
+        new AddReturnTypeDeclaration('Doctrine\Migrations\AbstractMigration', 'up', new VoidType()),
+        new AddReturnTypeDeclaration('Doctrine\Migrations\AbstractMigration', 'down', new VoidType()),
+    ], 'doctrine/migrations', '>=1.8')
+
+    // doctrine/migrations 2.0
+    ->withComposerBasedRule(RenameClassRector::class, [
+        // @see https://github.com/doctrine/migrations/blob/3.10.x/UPGRADE.md#bc-break-moved-exception-classes-from-doctrinemigrationsnameexception-to-doctrinemigrationsexceptionname
+        'Doctrine\DBAL\Migrations\AbortMigrationException' => 'Doctrine\Migrations\Exception\AbortMigration',
+        'Doctrine\DBAL\Migrations\IrreversibleMigrationException' => 'Doctrine\Migrations\Exception\IrreversibleMigration',
+        'Doctrine\DBAL\Migrations\SkipMigrationException' => 'Doctrine\Migrations\Exception\SkipMigration',
+    ], 'doctrine/migrations', '>=2.0')
 
     // doctrine/orm 2.9, the first version to ship mapping classes as PHP 8 attributes
     ->withComposerBasedRule(NestedAnnotationToAttributeRector::class, [
