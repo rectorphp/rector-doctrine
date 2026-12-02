@@ -38,9 +38,11 @@ final class ExecuteQueryParamsToBindValueRector extends AbstractRector implement
 
     public function getRuleDefinition(): RuleDefinition
     {
-        return new RuleDefinition('Change executeQuery() with parameters to bindValue() with explicit values', [
-            new CodeSample(
-                <<<'CODE_SAMPLE'
+        return new RuleDefinition(
+            'Change executeQuery() and executeStatement() with parameters to bindValue() with explicit values',
+            [
+                new CodeSample(
+                    <<<'CODE_SAMPLE'
 use Doctrine\DBAL\Statement;
 
 class SomeClass
@@ -51,8 +53,8 @@ class SomeClass
     }
 }
 CODE_SAMPLE
-                ,
-                <<<'CODE_SAMPLE'
+                    ,
+                    <<<'CODE_SAMPLE'
 use Doctrine\DBAL\Statement;
 
 class SomeClass
@@ -67,8 +69,9 @@ class SomeClass
     }
 }
 CODE_SAMPLE
-            ),
-        ]);
+                ),
+            ]
+        );
     }
 
     /**
@@ -102,7 +105,7 @@ CODE_SAMPLE
                 }
 
                 // cheap name check first - a non-matching call bails before any type inference
-                if (! $this->isName($node->name, 'executeQuery')) {
+                if (! $this->isNames($node->name, ['executeQuery', 'executeStatement'])) {
                     return false;
                 }
 
