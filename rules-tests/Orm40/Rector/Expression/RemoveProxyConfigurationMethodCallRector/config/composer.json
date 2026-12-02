@@ -1,0 +1,5 @@
+{
+    "require": {
+        "doctrine/orm": "^4.0"
+    }
+}
