@@ -2,11 +2,13 @@
 
 namespace Rector\Doctrine\Tests\Orm37\Rector\MethodCall\DoctrineQueryBuilderSortDirectionRector\Fixture;
 
-use Rector\Doctrine\Tests\Orm37\Rector\MethodCall\DoctrineQueryBuilderSortDirectionRector\Source\OrmQueryBuilderWithConnection;
+use Doctrine\ORM\QueryBuilder;
 
-function skipDbalQueryBuilderFromOrm(OrmQueryBuilderWithConnection $qb)
+function skipDbalQueryBuilderFromOrm(QueryBuilder $qb)
 {
-    return $qb->createDbalQueryBuilder()
+    return $qb->getEntityManager()
+        ->getConnection()
+        ->createQueryBuilder()
         ->select('*')
         ->from('t')
         ->orderBy('t.id', 'ASC');
