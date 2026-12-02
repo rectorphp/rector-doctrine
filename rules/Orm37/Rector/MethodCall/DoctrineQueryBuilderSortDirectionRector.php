@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace Rector\Doctrine\Orm37\Rector\MethodCall;
 
 use PhpParser\Node;
+use PhpParser\Node\Expr\Array_;
 use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node\Expr\New_;
+use PhpParser\Node\Scalar\String_;
 use PHPStan\Type\ObjectType;
-use Rector\Doctrine\NodeAnalyzer\SortDirectionAvailabilityResolver;
 use Rector\Doctrine\NodeAnalyzer\SortDirectionResolver;
 use Rector\Rector\AbstractRector;
 use Rector\RuleDoc\CodeSample\CodeSample;
@@ -25,14 +26,13 @@ final class DoctrineQueryBuilderSortDirectionRector extends AbstractRector imple
 {
     public function __construct(
         private readonly SortDirectionResolver $sortDirectionResolver,
-        private readonly SortDirectionAvailabilityResolver $sortDirectionAvailabilityResolver,
     ) {
     }
 
     public function getRuleDefinition(): RuleDefinition
     {
         return new RuleDefinition(
-            'Replaces string sort directions with \SortDirection enum in Doctrine QueryBuilder',
+            'Replaces string sort directions with \SortDirection enum in Doctrine QueryBuilder and static PHP mapping',
             [
                 new CodeSample(
                     <<<'CODE_SAMPLE'
@@ -51,6 +51,7 @@ CODE_SAMPLE
 
     public function provideComposerPackageConstraint(): ComposerPackageConstraint
     {
+        // orm 3.7 requires symfony/polyfill-php86, so \SortDirection is always available
         return new ComposerPackageConstraint('doctrine/orm', '>=3.7');
     }
 
@@ -64,15 +65,16 @@ CODE_SAMPLE
      */
     public function refactor(Node $node): ?Node
     {
-        if (! $this->sortDirectionAvailabilityResolver->isAvailable()) {
-            return null;
-        }
-
         if ($node->isFirstClassCallable()) {
             return null;
         }
 
         if ($node instanceof MethodCall) {
+            $orderByArray = $this->matchMappingOrderByArray($node);
+            if ($orderByArray instanceof Array_) {
+                return $this->refactorOrderByArray($orderByArray) ? $node : null;
+            }
+
             $isQueryBuilder = $this->isTargetType($node->var, 'Doctrine\ORM\QueryBuilder')
                 && $this->isNames($node->name, ['orderBy', 'addOrderBy']);
 
@@ -122,12 +124,75 @@ CODE_SAMPLE
     }
 
     /**
+     * Static PHP driver: association builder setOrderBy([...]) and ClassMetadata mapOneToMany/mapManyToMany(['orderBy' => [...]])
+     */
+    private function matchMappingOrderByArray(MethodCall $methodCall): ?Array_
+    {
+        $args = $methodCall->getArgs();
+        if (! isset($args[0]) || ! $args[0]->value instanceof Array_) {
+            return null;
+        }
+
+        $firstArgValue = $args[0]->value;
+
+        if ($this->isName($methodCall->name, 'setOrderBy')) {
+            if (! $this->isTargetType($methodCall->var, 'Doctrine\ORM\Mapping\Builder\OneToManyAssociationBuilder')) {
+                return null;
+            }
+
+            return $firstArgValue;
+        }
+
+        if (! $this->isNames($methodCall->name, ['mapOneToMany', 'mapManyToMany'])) {
+            return null;
+        }
+
+        if (! $this->isObjectType($methodCall->var, new ObjectType('Doctrine\ORM\Mapping\ClassMetadata'))) {
+            return null;
+        }
+
+        foreach ($firstArgValue->items as $arrayItem) {
+            if (! $arrayItem->key instanceof String_ || $arrayItem->key->value !== 'orderBy') {
+                continue;
+            }
+
+            return $arrayItem->value instanceof Array_ ? $arrayItem->value : null;
+        }
+
+        return null;
+    }
+
+    private function refactorOrderByArray(Array_ $array): bool
+    {
+        $hasChanged = false;
+
+        foreach ($array->items as $arrayItem) {
+            $direction = $this->sortDirectionResolver->resolve($arrayItem->value);
+
+            if ($direction === 'asc') {
+                $arrayItem->value = $this->nodeFactory->createClassConstFetch('SortDirection', 'Ascending');
+                $hasChanged = true;
+            } elseif ($direction === 'desc') {
+                $arrayItem->value = $this->nodeFactory->createClassConstFetch('SortDirection', 'Descending');
+                $hasChanged = true;
+            }
+        }
+
+        return $hasChanged;
+    }
+
+    /**
      * Safely checks types even when fluent method chains lose their type mid-mutation.
      */
     private function isTargetType(Node $node, string $className): bool
     {
         if ($this->isObjectType($node, new ObjectType($className))) {
             return true;
+        }
+
+        // known other object, e.g. DBAL QueryBuilder created from ORM one
+        if ($this->getType($node)->isObject()->yes()) {
+            return false;
         }
 
         if ($node instanceof MethodCall) {

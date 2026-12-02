@@ -9,9 +9,11 @@ use PhpParser\Node\Arg;
 use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node\Identifier;
 use PhpParser\Node\Scalar\String_;
+use PHPStan\Reflection\MethodReflection;
 use PHPStan\Type\ObjectType;
 use Rector\Doctrine\Enum\DoctrineClass;
 use Rector\Rector\AbstractRector;
+use Rector\Reflection\ReflectionResolver;
 use Rector\RuleDoc\CodeSample\CodeSample;
 use Rector\RuleDoc\RuleDefinition;
 use Rector\VersionBonding\Contract\ComposerPackageConstraintInterface;
@@ -32,6 +34,11 @@ final class MigrateQueryBuilderResetQueryPartRector extends AbstractRector imple
         'having' => 'resetHaving',
         'orderBy' => 'resetOrderBy',
     ];
+
+    public function __construct(
+        private readonly ReflectionResolver $reflectionResolver,
+    ) {
+    }
 
     /**
      * @return array<class-string<Node>>
@@ -97,6 +104,10 @@ CODE_SAMPLE
             return null;
         }
 
+        if ($this->isCustomResetQueryPart($node)) {
+            return null;
+        }
+
         $args = $node->args;
         if (! isset($args[0])) {
             return null;
@@ -124,5 +135,18 @@ CODE_SAMPLE
         }
 
         return null;
+    }
+
+    /**
+     * Subclass keeps its own resetQueryPart() on DBAL 4, where it was removed
+     */
+    private function isCustomResetQueryPart(MethodCall $methodCall): bool
+    {
+        $methodReflection = $this->reflectionResolver->resolveMethodReflectionFromMethodCall($methodCall);
+        if (! $methodReflection instanceof MethodReflection) {
+            return false;
+        }
+
+        return $methodReflection->getDeclaringClass()->getName() !== DoctrineClass::DBAL_QUERY_BUILDER;
     }
 }

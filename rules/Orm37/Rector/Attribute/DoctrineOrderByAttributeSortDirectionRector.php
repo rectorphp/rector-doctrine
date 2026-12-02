@@ -7,7 +7,6 @@ namespace Rector\Doctrine\Orm37\Rector\Attribute;
 use PhpParser\Node;
 use PhpParser\Node\Attribute;
 use PhpParser\Node\Expr\Array_;
-use Rector\Doctrine\NodeAnalyzer\SortDirectionAvailabilityResolver;
 use Rector\Doctrine\NodeAnalyzer\SortDirectionResolver;
 use Rector\Rector\AbstractRector;
 use Rector\RuleDoc\CodeSample\CodeSample;
@@ -23,7 +22,6 @@ final class DoctrineOrderByAttributeSortDirectionRector extends AbstractRector i
 {
     public function __construct(
         private readonly SortDirectionResolver $sortDirectionResolver,
-        private readonly SortDirectionAvailabilityResolver $sortDirectionAvailabilityResolver,
     ) {
     }
 
@@ -59,6 +57,7 @@ CODE_SAMPLE
 
     public function provideComposerPackageConstraint(): ComposerPackageConstraint
     {
+        // orm 3.7 requires symfony/polyfill-php86, so \SortDirection is always available
         return new ComposerPackageConstraint('doctrine/orm', '>=3.7');
     }
 
@@ -72,10 +71,6 @@ CODE_SAMPLE
      */
     public function refactor(Node $node): ?Node
     {
-        if (! $this->sortDirectionAvailabilityResolver->isAvailable()) {
-            return null;
-        }
-
         if (! $this->isName($node->name, 'Doctrine\ORM\Mapping\OrderBy')) {
             return null;
         }
