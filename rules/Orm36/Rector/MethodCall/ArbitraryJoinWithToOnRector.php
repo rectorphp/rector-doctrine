@@ -13,6 +13,7 @@ use PhpParser\Node\Expr\New_;
 use PhpParser\Node\Identifier;
 use PhpParser\Node\Scalar\String_;
 use PHPStan\Reflection\ReflectionProvider;
+use PHPStan\Type\MixedType;
 use PHPStan\Type\ObjectType;
 use Rector\Rector\AbstractRector;
 use Rector\RuleDoc\CodeSample\CodeSample;
@@ -134,8 +135,8 @@ CODE_SAMPLE
             return true;
         }
 
-        // known other object, e.g. DBAL QueryBuilder created from ORM one
-        if ($this->getType($node)->isObject()->yes()) {
+        // only continue through links without type info; any other object, e.g. DBAL QueryBuilder created from ORM one, stops the walk
+        if (! $this->getType($node) instanceof MixedType) {
             return false;
         }
 

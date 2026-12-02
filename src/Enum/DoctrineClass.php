@@ -51,4 +51,6 @@ final class DoctrineClass
     public const string QUERY_BUILDER = 'Doctrine\ORM\QueryBuilder';
 
     public const string ORDER = 'Doctrine\Common\Collections\Order';
+
+    public const string CONTAINER_AWARE_EVENT_MANAGER = 'Symfony\Bridge\Doctrine\ContainerAwareEventManager';
 }
