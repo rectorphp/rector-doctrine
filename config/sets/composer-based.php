@@ -14,6 +14,7 @@ use Rector\Doctrine\Collection22\Rector\CriteriaOrderingConstantsDeprecationRect
 use Rector\Doctrine\Collection31\Rector\MethodCall\CriteriaOrderToSortDirectionRector;
 use Rector\Doctrine\Dbal211\Rector\MethodCall\ExtractArrayArgOnQueryBuilderSelectRector;
 use Rector\Doctrine\Dbal211\Rector\MethodCall\ReplaceFetchAllMethodCallRector;
+use Rector\Doctrine\Dbal213\Rector\MethodCall\StatementExecuteToExecuteQueryOrExecuteStatementRector;
 use Rector\Doctrine\Dbal31\Rector\MethodCall\QueryBuilderExecuteToExecuteQueryOrExecuteStatementRector;
 use Rector\Doctrine\Dbal32\Rector\Identical\PlatformGetNameToInstanceofRector;
 use Rector\Doctrine\Dbal36\Rector\MethodCall\MigrateQueryBuilderResetQueryPartRector;
@@ -85,6 +86,9 @@ return RectorConfig::configure()
         // doctrine/dbal 2.11
         ExtractArrayArgOnQueryBuilderSelectRector::class,
         ReplaceFetchAllMethodCallRector::class,
+
+        // doctrine/dbal 2.13.1
+        StatementExecuteToExecuteQueryOrExecuteStatementRector::class,
 
         // doctrine/dbal 3.8
         MigrateQueryBuilderResetQueryPartRector::class,
@@ -406,12 +410,6 @@ return RectorConfig::configure()
         // @see https://github.com/doctrine/orm/pull/9906
         new MethodCallRename('Doctrine\ORM\Event\LifecycleEventArgs', 'getEntity', 'getObject'),
     ], 'doctrine/orm', '>=2.13')
-
-    // doctrine/dbal 2.13.1
-    ->withComposerBasedRule(RenameMethodRector::class, [
-        // @see https://github.com/doctrine/dbal/pull/4580
-        new MethodCallRename('Doctrine\DBAL\Statement', 'execute', 'executeQuery'),
-    ], 'doctrine/dbal', '>=2.13.1')
 
     // doctrine/mongodb-odm 2.16
     ->withComposerBasedRule(RenameAttributeRector::class, [
