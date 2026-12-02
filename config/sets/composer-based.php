@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use PHPStan\Type\ArrayType;
 use PHPStan\Type\IntegerType;
+use PHPStan\Type\MixedType;
 use PHPStan\Type\ObjectType;
 use PHPStan\Type\VoidType;
 use Rector\Config\RectorConfig;
@@ -110,6 +112,16 @@ return RectorConfig::configure()
     // doctrine/data-fixtures 1.7
     ->withComposerBasedRule(AddReturnTypeDeclarationRector::class, [
         new AddReturnTypeDeclaration('Doctrine\Common\DataFixtures\OrderedFixtureInterface', 'getOrder', new IntegerType()),
+    ], 'doctrine/data-fixtures', '>=1.7')
+
+    // doctrine/data-fixtures 2.0 - interfaces got native return types, implementors without them fatal
+    // adding them is covariant, so safe on 1.x already
+    ->withComposerBasedRule(AddReturnTypeDeclarationRector::class, [
+        new AddReturnTypeDeclaration('Doctrine\Common\DataFixtures\FixtureInterface', 'load', new VoidType()),
+        new AddReturnTypeDeclaration('Doctrine\Common\DataFixtures\DependentFixtureInterface', 'getDependencies', new ArrayType(new MixedType(), new MixedType())),
+        new AddReturnTypeDeclaration('Doctrine\Common\DataFixtures\SharedFixtureInterface', 'setReferenceRepository', new VoidType()),
+        new AddReturnTypeDeclaration('Doctrine\Common\DataFixtures\Purger\PurgerInterface', 'purge', new VoidType()),
+        new AddReturnTypeDeclaration('Doctrine\Common\DataFixtures\Purger\ORMPurgerInterface', 'setEntityManager', new VoidType()),
     ], 'doctrine/data-fixtures', '>=1.7')
 
     // doctrine/common 2.0

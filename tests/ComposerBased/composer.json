@@ -2,6 +2,7 @@
     "require": {
         "doctrine/orm": "^3.5",
         "doctrine/dbal": "^4.4",
-        "doctrine/mongodb-odm": "^2.16"
+        "doctrine/mongodb-odm": "^2.16",
+        "doctrine/data-fixtures": "^2.0"
     }
 }
