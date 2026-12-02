@@ -26,6 +26,7 @@ use Rector\Doctrine\Odm21\Rector\Attribute\MappingTypeDeprecatedNameRector;
 use Rector\Doctrine\Odm21\Rector\Class_\IdGeneratorParentToInterfaceRector;
 use Rector\Doctrine\Odm22\Rector\MethodCall\AggregationBuilderExecuteToGetAggregationRector;
 use Rector\Doctrine\Orm210\Rector\Expression\TransactionalToWrapInTransactionRector;
+use Rector\Doctrine\Orm213\Rector\MethodCall\SplitDeleteUpdateAliasArgRector;
 use Rector\Doctrine\Orm214\Rector\Param\ReplaceLifecycleEventArgsByDedicatedEventArgsRector;
 use Rector\Doctrine\Orm214\Rector\StaticCall\EntityManagerCreateToConstructorRector;
 use Rector\Doctrine\Orm27\Rector\MethodCall\UseResultCacheToEnableResultCacheRector;
@@ -33,11 +34,13 @@ use Rector\Doctrine\Orm28\Rector\MethodCall\IterateToToIterableRector;
 use Rector\Doctrine\Orm30\Rector\Expression\RemoveNoOpConfigurationMethodCallRector;
 use Rector\Doctrine\Orm30\Rector\MethodCall\CastDoctrineExprToStringRector;
 use Rector\Doctrine\Orm30\Rector\MethodCall\SetParametersArrayToCollectionRector;
+use Rector\Doctrine\Orm31\Rector\ArrayDimFetch\MappingArrayAccessToPropertyFetchRector;
 use Rector\Doctrine\Orm36\Rector\MethodCall\ArbitraryJoinWithToOnRector;
 use Rector\Doctrine\Orm36\Rector\Property\ColumnDefaultStringToDefaultExpressionRector;
 use Rector\Doctrine\Orm37\Rector\Attribute\DoctrineOrderByAttributeSortDirectionRector;
 use Rector\Doctrine\Orm37\Rector\MethodCall\DoctrineQueryBuilderSortDirectionRector;
 use Rector\Doctrine\Orm37\Rector\MethodCall\RemoveNullLockModeFromRepositoryFindRector;
+use Rector\Doctrine\Orm38\Rector\Class_\TypedExpressionToExpressionWithReturnTypeRector;
 use Rector\Doctrine\Orm40\Rector\Expression\RemoveProxyConfigurationMethodCallRector;
 use Rector\Php80\Rector\Class_\AnnotationToAttributeRector;
 use Rector\Php80\Rector\Property\NestedAnnotationToAttributeRector;
@@ -131,6 +134,11 @@ return RectorConfig::configure()
         RemoveNoOpConfigurationMethodCallRector::class,
         ColumnDefaultStringToDefaultExpressionRector::class,
         RemoveProxyConfigurationMethodCallRector::class,
+
+        // doctrine/orm 2.13, 3.1 and 3.8
+        SplitDeleteUpdateAliasArgRector::class,
+        MappingArrayAccessToPropertyFetchRector::class,
+        TypedExpressionToExpressionWithReturnTypeRector::class,
     ])
 
     // doctrine/data-fixtures 1.7
