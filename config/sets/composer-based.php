@@ -11,6 +11,7 @@ use Rector\Config\RectorConfig;
 use Rector\Doctrine\Bundle210\Rector\Class_\EventSubscriberInterfaceToAttributeRector;
 use Rector\Doctrine\Bundle230\Rector\Class_\AddAnnotationToRepositoryRector;
 use Rector\Doctrine\Collection22\Rector\CriteriaOrderingConstantsDeprecationRector;
+use Rector\Doctrine\Collection31\Rector\MethodCall\CriteriaOrderToSortDirectionRector;
 use Rector\Doctrine\Dbal211\Rector\MethodCall\ExtractArrayArgOnQueryBuilderSelectRector;
 use Rector\Doctrine\Dbal211\Rector\MethodCall\ReplaceFetchAllMethodCallRector;
 use Rector\Doctrine\Dbal31\Rector\MethodCall\QueryBuilderExecuteToExecuteQueryOrExecuteStatementRector;
@@ -30,6 +31,7 @@ use Rector\Doctrine\Orm30\Rector\MethodCall\SetParametersArrayToCollectionRector
 use Rector\Doctrine\Orm36\Rector\MethodCall\ArbitraryJoinWithToOnRector;
 use Rector\Doctrine\Orm37\Rector\Attribute\DoctrineOrderByAttributeSortDirectionRector;
 use Rector\Doctrine\Orm37\Rector\MethodCall\DoctrineQueryBuilderSortDirectionRector;
+use Rector\Doctrine\Orm37\Rector\MethodCall\RemoveNullLockModeFromRepositoryFindRector;
 use Rector\Php80\Rector\Class_\AnnotationToAttributeRector;
 use Rector\Php80\Rector\Property\NestedAnnotationToAttributeRector;
 use Rector\Php80\ValueObject\AnnotationPropertyToAttributeClass;
@@ -71,6 +73,9 @@ return RectorConfig::configure()
         // doctrine/collections 2.2
         CriteriaOrderingConstantsDeprecationRector::class,
 
+        // doctrine/collections 3.1
+        CriteriaOrderToSortDirectionRector::class,
+
         // doctrine/dbal 2.11
         ExtractArrayArgOnQueryBuilderSelectRector::class,
         ReplaceFetchAllMethodCallRector::class,
@@ -102,6 +107,7 @@ return RectorConfig::configure()
         // doctrine/orm 3.7
         DoctrineQueryBuilderSortDirectionRector::class,
         DoctrineOrderByAttributeSortDirectionRector::class,
+        RemoveNullLockModeFromRepositoryFindRector::class,
 
         // doctrine/mongodb-odm 2.1 and 2.2
         IdGeneratorParentToInterfaceRector::class,
@@ -150,6 +156,36 @@ return RectorConfig::configure()
         'Doctrine\Common\Persistence\Mapping\Driver\DefaultFileLocator' => 'Doctrine\Persistence\Mapping\Driver\DefaultFileLocator',
         'Doctrine\Common\Persistence\ManagerRegistry' => 'Doctrine\Persistence\ManagerRegistry',
     ], 'doctrine/common', '>=2.0')
+
+    // doctrine/persistence 1.3, getEntity() removed in 3.0
+    ->withComposerBasedRule(RenameMethodRector::class, [
+        new MethodCallRename('Doctrine\Persistence\Event\LifecycleEventArgs', 'getEntity', 'getObject'),
+    ], 'doctrine/persistence', '>=1.3')
+
+    // doctrine/doctrine-bundle 1.12.3, entity manager specific registry methods and RegistryInterface alias removed in 2.0
+    ->withComposerBasedRule(RenameClassRector::class, [
+        'Symfony\Bridge\Doctrine\RegistryInterface' => 'Doctrine\Persistence\ManagerRegistry',
+    ], 'doctrine/doctrine-bundle', '>=1.12.3')
+    ->withComposerBasedRule(RenameMethodRector::class, [
+        new MethodCallRename('Doctrine\Bundle\DoctrineBundle\Registry', 'getEntityManager', 'getManager'),
+        new MethodCallRename('Doctrine\Bundle\DoctrineBundle\Registry', 'getEntityManagers', 'getManagers'),
+        new MethodCallRename('Doctrine\Bundle\DoctrineBundle\Registry', 'resetEntityManager', 'resetManager'),
+        new MethodCallRename('Doctrine\Bundle\DoctrineBundle\Registry', 'getEntityManagerNames', 'getManagerNames'),
+        new MethodCallRename('Doctrine\Bundle\DoctrineBundle\Registry', 'getDefaultEntityManagerName', 'getDefaultManagerName'),
+        new MethodCallRename('Doctrine\Bundle\DoctrineBundle\Registry', 'getEntityManagerForClass', 'getManagerForClass'),
+        new MethodCallRename('Symfony\Bridge\Doctrine\RegistryInterface', 'getEntityManager', 'getManager'),
+        new MethodCallRename('Symfony\Bridge\Doctrine\RegistryInterface', 'getEntityManagers', 'getManagers'),
+        new MethodCallRename('Symfony\Bridge\Doctrine\RegistryInterface', 'resetEntityManager', 'resetManager'),
+        new MethodCallRename('Symfony\Bridge\Doctrine\RegistryInterface', 'getEntityManagerNames', 'getManagerNames'),
+        new MethodCallRename('Symfony\Bridge\Doctrine\RegistryInterface', 'getDefaultEntityManagerName', 'getDefaultManagerName'),
+        new MethodCallRename('Symfony\Bridge\Doctrine\RegistryInterface', 'getEntityManagerForClass', 'getManagerForClass'),
+        new MethodCallRename('Doctrine\Persistence\ManagerRegistry', 'getEntityManager', 'getManager'),
+        new MethodCallRename('Doctrine\Persistence\ManagerRegistry', 'getEntityManagers', 'getManagers'),
+        new MethodCallRename('Doctrine\Persistence\ManagerRegistry', 'resetEntityManager', 'resetManager'),
+        new MethodCallRename('Doctrine\Persistence\ManagerRegistry', 'getEntityManagerNames', 'getManagerNames'),
+        new MethodCallRename('Doctrine\Persistence\ManagerRegistry', 'getDefaultEntityManagerName', 'getDefaultManagerName'),
+        new MethodCallRename('Doctrine\Persistence\ManagerRegistry', 'getEntityManagerForClass', 'getManagerForClass'),
+    ], 'doctrine/doctrine-bundle', '>=1.12.3')
 
     // doctrine/orm 2.5
     ->withComposerBasedRule(AddParamTypeDeclarationRector::class, [
