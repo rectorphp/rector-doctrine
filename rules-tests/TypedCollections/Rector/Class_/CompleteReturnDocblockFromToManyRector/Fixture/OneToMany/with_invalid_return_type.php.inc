@@ -42,7 +42,7 @@ final class Trainer
     private $trainings;
 
     /**
-     * @return \Doctrine\Common\Collections\Collection<int, \Training>
+     * @return \Doctrine\Common\Collections\Collection<int, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompleteReturnDocblockFromToManyRector\Fixture\OneToMany\Training>
      */
     public function getTrainings()
     {
