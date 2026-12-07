@@ -36,6 +36,10 @@ jobs:
                         name: 'PHPStan'
                         run: vendor/bin/phpstan
 
+                    -
+                        name: 'No duplicated fixtures'
+                        run: php scripts/no-duplicated-fixtures.php
+
         name: ${{ matrix.actions.name }}
         runs-on: ubuntu-latest
         timeout-minutes: 5
