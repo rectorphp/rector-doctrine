@@ -16,7 +16,7 @@ class SkipTest
             return;
         }
 
-        // Skip: Unknown/custom platform string not in PLATFORM_MAP
+        // Skip: getName() called on an object that is not a DBAL platform
         if ($someObject->getName() === 'postgresql') {
             return;
         }
