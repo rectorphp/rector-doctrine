@@ -8,7 +8,7 @@ final class SkipPartialFunctionApplication
 {
     public function run(Criteria $criteria): void
     {
-        $setFirstResult = $criteria->setFirstResult(?);
+        $setFirstResult = $criteria->setFirstResult(null, ...);
         $firstClassCallable = $criteria->setFirstResult(...);
     }
 }
