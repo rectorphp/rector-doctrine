@@ -74,7 +74,7 @@ final class CriteriaFirstResultNullToZeroRector extends AbstractRector implement
      */
     public function refactor(Node $node): ?Node
     {
-        if ($node->isFirstClassCallable()) {
+        if ($node->isPartialFunctionApplication()) {
             return null;
         }
 

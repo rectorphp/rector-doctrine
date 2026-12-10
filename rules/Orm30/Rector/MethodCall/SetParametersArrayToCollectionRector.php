@@ -175,7 +175,7 @@ final class SetParametersArrayToCollectionRector extends AbstractRector implemen
 
     private function refactorMethodCall(MethodCall $methodCall): Node|null
     {
-        if ($methodCall->isFirstClassCallable()) {
+        if ($methodCall->isPartialFunctionApplication()) {
             return null;
         }
 

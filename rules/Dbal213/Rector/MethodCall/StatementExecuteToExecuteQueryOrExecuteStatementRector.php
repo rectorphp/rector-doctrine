@@ -214,7 +214,7 @@ CODE_SAMPLE
             return null;
         }
 
-        if ($expr->isFirstClassCallable() || $expr->getArgs() === []) {
+        if ($expr->isPartialFunctionApplication() || $expr->getArgs() === []) {
             return null;
         }
 

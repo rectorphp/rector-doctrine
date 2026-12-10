@@ -68,7 +68,7 @@ final class CriteriaOrderToSortDirectionRector extends AbstractRector implements
      */
     public function refactor(Node $node): ?Node
     {
-        if ($node->isFirstClassCallable()) {
+        if ($node->isPartialFunctionApplication()) {
             return null;
         }
 
