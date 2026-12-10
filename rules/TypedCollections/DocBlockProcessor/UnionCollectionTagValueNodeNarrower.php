@@ -71,6 +71,9 @@ final class UnionCollectionTagValueNodeNarrower
         // has collection docblock type?
         $hasCollectionType = $this->hasCollectionDocblockType($tagValueNode->type);
         $hasGenericIterableType = false;
+        $hasCollectionContext = $hasCollectionType || $hasNativeCollectionType || $this->hasArrayCollectionType(
+            $tagValueNode->type
+        );
 
         $complexTypeNode = $tagValueNode->type;
 
@@ -110,11 +113,11 @@ final class UnionCollectionTagValueNodeNarrower
                 }
             }
 
-            // narrow array collection to more generic collection
-            if ($unionedTypeNode instanceof GenericTypeNode && in_array(
-                $unionedTypeNode->type->name,
-                ['ArrayCollection', 'iterable'],
-                true
+            // narrow array collection to more generic collection,
+            // iterable only next to a collection, e.g. skip iterable<string>|string
+            if ($unionedTypeNode instanceof GenericTypeNode && (
+                $unionedTypeNode->type->name === 'ArrayCollection'
+                || ($unionedTypeNode->type->name === 'iterable' && $hasCollectionContext)
             )) {
                 $unionedTypeNode->type = new IdentifierTypeNode('\\' . DoctrineClass::COLLECTION);
                 $hasChanged = true;
@@ -179,6 +182,14 @@ final class UnionCollectionTagValueNodeNarrower
         return array_any(
             $complexTypeNode->types,
             fn (TypeNode $typeNode): bool => $this->isCollectionIdentifierTypeNode($typeNode)
+        );
+    }
+
+    private function hasArrayCollectionType(UnionTypeNode|IntersectionTypeNode $complexTypeNode): bool
+    {
+        return array_any(
+            $complexTypeNode->types,
+            fn (TypeNode $typeNode): bool => $typeNode instanceof GenericTypeNode && $typeNode->type->name === 'ArrayCollection'
         );
     }
 
