@@ -163,7 +163,7 @@ CODE_SAMPLE
      */
     private function removeNullableArg(Attribute|New_ $node): bool
     {
-        if ($node instanceof New_ && $node->isFirstClassCallable()) {
+        if ($node instanceof New_ && $node->isPartialFunctionApplication()) {
             return false;
         }
 

@@ -56,7 +56,7 @@ CODE_SAMPLE
      */
     public function refactor(Node $node): ?MethodCall
     {
-        if ($node->isFirstClassCallable()) {
+        if ($node->isPartialFunctionApplication()) {
             return null;
         }
 

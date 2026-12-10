@@ -135,7 +135,7 @@ final class CriteriaOrderingConstantsDeprecationRector extends AbstractRector im
             return null;
         }
 
-        if ($methodCall->isFirstClassCallable()) {
+        if ($methodCall->isPartialFunctionApplication()) {
             return null;
         }
 
@@ -154,7 +154,7 @@ final class CriteriaOrderingConstantsDeprecationRector extends AbstractRector im
 
     private function refactorNew(New_ $new): ?Node
     {
-        if ($new->isFirstClassCallable()) {
+        if ($new->isPartialFunctionApplication()) {
             return null;
         }
 

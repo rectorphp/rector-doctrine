@@ -80,7 +80,7 @@ CODE_SAMPLE
             return null;
         }
 
-        if (! $this->isName($staticCall->name, 'getType') || $staticCall->isFirstClassCallable()) {
+        if (! $this->isName($staticCall->name, 'getType') || $staticCall->isPartialFunctionApplication()) {
             return null;
         }
 
