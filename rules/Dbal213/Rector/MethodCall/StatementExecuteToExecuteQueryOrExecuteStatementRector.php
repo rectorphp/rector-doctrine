@@ -214,7 +214,7 @@ CODE_SAMPLE
             return null;
         }
 
-        if ($expr->isPartialFunctionApplication() || $expr->getArgs() === []) {
+        if ($expr->isPartialFunctionApplication() || $expr->getRawArgs() === []) {
             return null;
         }
 
