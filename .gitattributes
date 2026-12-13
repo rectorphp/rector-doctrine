@@ -4,6 +4,7 @@
 
 ecs.php export-ignore
 phpstan.neon export-ignore
+phpstan-stubs export-ignore
 phpunit.xml export-ignore
 stubs export-ignore
 tests export-ignore
