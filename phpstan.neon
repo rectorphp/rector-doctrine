@@ -24,9 +24,6 @@ parameters:
         - rules
         - rules-tests
 
-    stubFiles:
-        - phpstan-stubs/CallLike.stub
-
     scanDirectories:
         - stubs
 
