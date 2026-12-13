@@ -81,11 +81,11 @@ CODE_SAMPLE
             return null;
         }
 
-        if ($node->getArgs() === []) {
+        if ($node->getRawArgs() === []) {
             return null;
         }
 
-        $firstArg = $node->getArgs()[0];
+        $firstArg = $node->getRawArgs()[0];
         if (! $this->collectionTypeDetector->isCollectionType($firstArg->value)) {
             return null;
         }

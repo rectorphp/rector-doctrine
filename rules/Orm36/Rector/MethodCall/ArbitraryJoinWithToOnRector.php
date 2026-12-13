@@ -93,7 +93,7 @@ CODE_SAMPLE
             $joinPosition = 1;
         }
 
-        $args = $node->getArgs();
+        $args = $node->getRawArgs();
         foreach ($args as $arg) {
             if ($arg->name instanceof Identifier || $arg->unpack) {
                 return null;

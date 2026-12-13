@@ -79,13 +79,13 @@ final class CriteriaOrderToSortDirectionRector extends AbstractRector implements
                 return null;
             }
 
-            $orderingsArg = $node->getArgs()[0] ?? null;
+            $orderingsArg = $node->getRawArgs()[0] ?? null;
         } else {
             if (! $this->isObjectType($node->class, $criteriaObjectType)) {
                 return null;
             }
 
-            $orderingsArg = $node->getArgs()[1] ?? null;
+            $orderingsArg = $node->getRawArgs()[1] ?? null;
         }
 
         if ($orderingsArg === null || ! $orderingsArg->value instanceof Array_) {

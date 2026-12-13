@@ -85,7 +85,7 @@ CODE_SAMPLE
             return null;
         }
 
-        $args = $node->getArgs();
+        $args = $node->getRawArgs();
         if (count($args) !== 1) {
             return null;
         }

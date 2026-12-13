@@ -92,10 +92,10 @@ CODE_SAMPLE
             return null;
         }
 
-        $node->name = new Identifier('with');
-
-        $firstArg = $node->getArgs()[0];
+        $firstArg = $node->getRawArgs()[0];
         $firstArg->unpack = true;
+
+        $node->name = new Identifier('with');
 
         return $node;
     }

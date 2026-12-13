@@ -79,7 +79,7 @@ CODE_SAMPLE
             return null;
         }
 
-        $args = $node->getArgs();
+        $args = $node->getRawArgs();
         if ($args === []) {
             return null;
         }

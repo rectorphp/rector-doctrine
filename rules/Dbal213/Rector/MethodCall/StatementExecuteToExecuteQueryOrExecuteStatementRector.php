@@ -214,11 +214,11 @@ CODE_SAMPLE
             return null;
         }
 
-        if ($expr->isPartialFunctionApplication() || $expr->getArgs() === []) {
+        if ($expr->isPartialFunctionApplication() || $expr->getRawArgs() === []) {
             return null;
         }
 
-        $sqlExpr = $expr->getArgs()[0]->value;
+        $sqlExpr = $expr->getRawArgs()[0]->value;
         if (! $sqlExpr instanceof String_) {
             return null;
         }

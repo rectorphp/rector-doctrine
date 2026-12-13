@@ -221,7 +221,7 @@ CODE_SAMPLE
             return false;
         }
 
-        $firstArg = $expr->getArgs()[0];
+        $firstArg = $expr->getRawArgs()[0];
 
         return $this->collectionTypeDetector->isCollectionType($firstArg->value);
     }

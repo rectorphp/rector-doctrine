@@ -92,11 +92,11 @@ CODE_SAMPLE
             return null;
         }
 
-        if (count($node->getArgs()) !== 1) {
+        if (count($node->getRawArgs()) !== 1) {
             return null;
         }
 
-        $soleArg = $node->getArgs()[0];
+        $soleArg = $node->getRawArgs()[0];
         if (! $soleArg->value instanceof MethodCall) {
             return null;
         }

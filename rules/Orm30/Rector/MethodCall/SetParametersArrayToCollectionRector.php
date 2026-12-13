@@ -193,7 +193,7 @@ final class SetParametersArrayToCollectionRector extends AbstractRector implemen
             return null;
         }
 
-        $args = $methodCall->getArgs();
+        $args = $methodCall->getRawArgs();
         if (\count($args) !== 1) {
             return null;
         }

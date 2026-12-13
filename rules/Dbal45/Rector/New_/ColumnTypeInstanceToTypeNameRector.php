@@ -84,7 +84,7 @@ CODE_SAMPLE
             return null;
         }
 
-        $typeNameArg = $staticCall->getArgs()[0] ?? null;
+        $typeNameArg = $staticCall->getRawArgs()[0] ?? null;
         if (! $typeNameArg instanceof Arg || $typeNameArg->unpack || $typeNameArg->name instanceof Identifier) {
             return null;
         }
