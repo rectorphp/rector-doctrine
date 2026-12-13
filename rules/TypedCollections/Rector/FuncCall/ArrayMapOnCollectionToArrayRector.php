@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Rector\Doctrine\TypedCollections\Rector\FuncCall;
 
 use PhpParser\Node;
-use PhpParser\Node\Arg;
 use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Expr\MethodCall;
 use Rector\Doctrine\TypedCollections\TypeAnalyzer\CollectionTypeDetector;
@@ -86,22 +85,19 @@ CODE_SAMPLE
         }
 
         if ($this->isName($node->name, 'array_map')) {
-            return $this->refactorArrayMap($node, $node->getRawArgs());
+            return $this->refactorArrayMap($node);
         }
 
         if ($this->isName($node->name, 'array_filter')) {
-            return $this->refactorArrayFilter($node, $node->getRawArgs());
+            return $this->refactorArrayFilter($node);
         }
 
         return null;
     }
 
-    /**
-     * @param Arg[] $args
-     */
-    private function refactorArrayMap(FuncCall $funcCall, array $args): null|FuncCall
+    private function refactorArrayMap(FuncCall $funcCall): null|FuncCall
     {
-        $secondArg = $args[1];
+        $secondArg = $funcCall->getArgs()[1];
         if (! $this->collectionTypeDetector->isCollectionType($secondArg->value)) {
             return null;
         }
@@ -111,12 +107,9 @@ CODE_SAMPLE
         return $funcCall;
     }
 
-    /**
-     * @param Arg[] $args
-     */
-    private function refactorArrayFilter(FuncCall $funcCall, array $args): ?FuncCall
+    private function refactorArrayFilter(FuncCall $funcCall): ?FuncCall
     {
-        $firstArg = $args[0];
+        $firstArg = $funcCall->getArgs()[0];
         if (! $this->collectionTypeDetector->isCollectionType($firstArg->value)) {
             return null;
         }

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Rector\Doctrine\Orm37\Rector\MethodCall;
 
 use PhpParser\Node;
-use PhpParser\Node\Arg;
 use PhpParser\Node\Expr\Array_;
 use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node\Expr\New_;
@@ -71,10 +70,8 @@ CODE_SAMPLE
             return null;
         }
 
-        $args = $node->getRawArgs();
-
         if ($node instanceof MethodCall) {
-            $orderByArray = $this->matchMappingOrderByArray($node, $args);
+            $orderByArray = $this->matchMappingOrderByArray($node);
             if ($orderByArray instanceof Array_) {
                 return $this->refactorOrderByArray($orderByArray) ? $node : null;
             }
@@ -96,6 +93,8 @@ CODE_SAMPLE
         if ($node instanceof New_ && ! $this->isObjectType($node->class, new ObjectType('Doctrine\ORM\Query\Expr\OrderBy'))) {
             return null;
         }
+
+        $args = $node->getArgs();
 
         if (count($args) < 2) {
             return null;
@@ -127,11 +126,10 @@ CODE_SAMPLE
 
     /**
      * Static PHP driver: association builder setOrderBy([...]) and ClassMetadata mapOneToMany/mapManyToMany(['orderBy' => [...]])
-     *
-     * @param Arg[] $args
      */
-    private function matchMappingOrderByArray(MethodCall $methodCall, array $args): ?Array_
+    private function matchMappingOrderByArray(MethodCall $methodCall): ?Array_
     {
+        $args = $methodCall->getArgs();
         if (! isset($args[0]) || ! $args[0]->value instanceof Array_) {
             return null;
         }

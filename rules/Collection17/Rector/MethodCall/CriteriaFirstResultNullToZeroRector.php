@@ -85,13 +85,13 @@ final class CriteriaFirstResultNullToZeroRector extends AbstractRector implement
                 return null;
             }
 
-            $firstResultArg = $this->matchFirstResultArg($node->getRawArgs(), 0);
+            $firstResultArg = $this->matchFirstResultArg($node->getArgs(), 0);
         } else {
             if (! $this->isObjectType($node->class, $criteriaObjectType)) {
                 return null;
             }
 
-            $firstResultArg = $this->matchFirstResultArg($node->getRawArgs(), 2);
+            $firstResultArg = $this->matchFirstResultArg($node->getArgs(), 2);
         }
 
         if (! $firstResultArg instanceof Arg || ! $this->valueResolver->isNull($firstResultArg->value)) {

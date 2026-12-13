@@ -143,7 +143,7 @@ final class CriteriaOrderingConstantsDeprecationRector extends AbstractRector im
             return null;
         }
 
-        $args = $methodCall->getRawArgs();
+        $args = $methodCall->getArgs();
 
         if (count($args) < 1) {
             return null;

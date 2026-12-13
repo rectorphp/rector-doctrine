@@ -133,7 +133,7 @@ CODE_SAMPLE
             return null;
         }
 
-        $typesArg = $this->matchTypesArg($node, $node->getRawArgs());
+        $typesArg = $this->matchTypesArg($node);
         if (! $typesArg instanceof Arg) {
             return null;
         }
@@ -163,10 +163,7 @@ CODE_SAMPLE
         return $node;
     }
 
-    /**
-     * @param Arg[] $args
-     */
-    private function matchTypesArg(MethodCall $methodCall, array $args): ?Arg
+    private function matchTypesArg(MethodCall $methodCall): ?Arg
     {
         foreach (self::TYPES_ARG_BY_METHOD as $className => $typesArgByMethod) {
             foreach ($typesArgByMethod as $methodName => [$position, $argName]) {
@@ -178,7 +175,7 @@ CODE_SAMPLE
                     continue;
                 }
 
-                foreach ($args as $key => $arg) {
+                foreach ($methodCall->getArgs() as $key => $arg) {
                     if ($arg->name instanceof Identifier) {
                         if ($arg->name->toString() === $argName) {
                             return $arg;

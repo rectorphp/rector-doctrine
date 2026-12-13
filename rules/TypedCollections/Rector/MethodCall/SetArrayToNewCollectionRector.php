@@ -89,7 +89,7 @@ CODE_SAMPLE
 
         $hasChanged = false;
 
-        foreach ($node->getRawArgs() as $position => $arg) {
+        foreach ($node->getArgs() as $position => $arg) {
             $soleArgType = $this->getType($arg->value);
             if ($soleArgType instanceof ObjectType) {
                 continue;

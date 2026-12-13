@@ -79,7 +79,7 @@ CODE_SAMPLE
 
         $hasChanged = false;
 
-        foreach ($node->getRawArgs() as $arg) {
+        foreach ($node->getArgs() as $arg) {
             $argType = $this->getType($arg->value);
             if (! $argType instanceof FullyQualifiedObjectType) {
                 continue;
