@@ -162,7 +162,7 @@ final class CriteriaOrderingConstantsDeprecationRector extends AbstractRector im
             return null;
         }
 
-        $orderingsArg = $new->getRawArgs()[1] ?? null;
+        $orderingsArg = $new->getArgs()[1] ?? null;
         if (! $orderingsArg instanceof Arg) {
             return null;
         }

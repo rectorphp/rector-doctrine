@@ -81,8 +81,8 @@ CODE_SAMPLE
             return null;
         }
 
-        $firstArg = $node->getRawArgs()[0];
-        $secondArg = $node->getRawArgs()[1];
+        $firstArg = $node->getArgs()[0];
+        $secondArg = $node->getArgs()[1];
 
         if (! $this->collectionTypeDetector->isCollectionType($secondArg->value)) {
             return null;

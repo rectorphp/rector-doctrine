@@ -86,7 +86,7 @@ CODE_SAMPLE
             return null;
         }
 
-        $comparedArg = $node->getRawArgs()[1]
+        $comparedArg = $node->getArgs()[1]
             ->value;
 
         if ($comparedArg instanceof MethodCall && $this->isName(

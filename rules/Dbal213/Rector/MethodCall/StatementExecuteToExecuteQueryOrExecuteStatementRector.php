@@ -218,7 +218,7 @@ CODE_SAMPLE
             return null;
         }
 
-        $sqlExpr = $expr->getRawArgs()[0]->value;
+        $sqlExpr = $expr->getArgs()[0]->value;
         if (! $sqlExpr instanceof String_) {
             return null;
         }

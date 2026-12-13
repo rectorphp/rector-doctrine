@@ -96,7 +96,7 @@ CODE_SAMPLE
             return null;
         }
 
-        $soleArg = $node->getRawArgs()[0];
+        $soleArg = $node->getArgs()[0];
         if (! $soleArg->value instanceof MethodCall) {
             return null;
         }
