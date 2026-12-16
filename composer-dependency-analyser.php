@@ -13,11 +13,5 @@ return (new Configuration())
     ->ignoreErrorsOnPackage('rector/rector-src', [ErrorType::DEV_DEPENDENCY_IN_PROD])
     ->ignoreErrorsOnPackage('rector/rector-phpunit', [ErrorType::SHADOW_DEPENDENCY])
 
-    // classes of the analysed project
-    ->ignoreErrorsOnPackageAndPath('doctrine/collections', __DIR__ . '/rules/TypedCollections/Rector/Property/NarrowPropertyUnionToCollectionRector.php', [ErrorType::DEV_DEPENDENCY_IN_PROD])
-    ->ignoreErrorsOnPackageAndPath('phpunit/phpunit', __DIR__ . '/rules/TypedCollections/Rector/Expression/RemoveAssertNotNullOnCollectionRector.php', [ErrorType::DEV_DEPENDENCY_IN_PROD])
-
-    ->ignoreErrorsOnPath(__DIR__ . '/stubs', [ErrorType::SHADOW_DEPENDENCY])
-
     // non-existing class in test source
     ->ignoreUnknownClasses(['Some\Unknown\Builder']);

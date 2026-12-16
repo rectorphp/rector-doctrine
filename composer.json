@@ -12,8 +12,10 @@
     },
     "require-dev": {
         "doctrine/collections": "^3.1",
+        "doctrine/dbal": "^4.6",
         "doctrine/doctrine-bundle": "^3.3",
         "doctrine/orm": "^3.7",
+        "doctrine/persistence": "^4.2",
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan-deprecation-rules": "^2.0",
         "phpstan/phpstan-webmozart-assert": "^2.0",

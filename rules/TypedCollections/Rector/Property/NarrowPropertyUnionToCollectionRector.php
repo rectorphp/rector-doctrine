@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Rector\Doctrine\TypedCollections\Rector\Property;
 
-use Doctrine\Common\Collections\Collection;
 use PhpParser\Node;
 use PhpParser\Node\Name;
 use PhpParser\Node\Name\FullyQualified;
@@ -107,7 +106,7 @@ CODE_SAMPLE
             return false;
         }
 
-        return $this->isName($property->type, Collection::class);
+        return $this->isName($property->type, DoctrineClass::COLLECTION);
     }
 
     private function isCollectionName(Node $node): bool
