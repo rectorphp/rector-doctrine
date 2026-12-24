@@ -90,6 +90,11 @@ CODE_SAMPLE
      */
     public function refactor(Node $node): ?Node
     {
+        // typed property already has a default matching its native type
+        if ($node->type instanceof Node) {
+            return null;
+        }
+
         $phpDocInfo = $this->phpDocInfoFactory->createFromNodeOrEmpty($node);
 
         $doctrineAnnotationTagValueNode = $phpDocInfo->getByAnnotationClass(MappingClass::COLUMN);
