@@ -109,19 +109,26 @@ CODE_SAMPLE
         // lets resolve docblock of this method
         $phpDocInfo = $this->phpDocInfoFactory->createFromNodeOrEmpty($node);
 
-        $returnTagValueNode = $phpDocInfo->getReturnTagValue();
-
-        // is known and generic? lets skip it
-        if ($returnTagValueNode instanceof ReturnTagValueNode && $returnTagValueNode->type instanceof GenericTypeNode) {
+        // already documented
+        if ($phpDocInfo->getReturnTagValue() instanceof ReturnTagValueNode) {
             return null;
         }
+
+        $returnedExpr = $this->betterNodeFinder->findReturnsScoped($node)[0]->expr;
 
         // resolve type added to collection
 
         $methodCalls = $this->betterNodeFinder->findInstancesOfScoped([$node], MethodCall::class);
 
-        $collectionAddMethodCalls = array_filter($methodCalls, function (MethodCall $methodCall): bool {
+        $collectionAddMethodCalls = array_filter($methodCalls, function (MethodCall $methodCall) use (
+            $returnedExpr
+        ): bool {
             if (! $this->isName($methodCall->name, 'add')) {
+                return false;
+            }
+
+            // only items added to the returned collection
+            if (! $this->nodeComparator->areNodesEqual($methodCall->var, $returnedExpr)) {
                 return false;
             }
 
@@ -176,8 +183,9 @@ CODE_SAMPLE
             $setArg = $collectionAddMethodCall->getArgs()[0];
             $setType = $this->getType($setArg->value);
 
+            // unknown item type, the collection holds more than the known classes
             if (! isset($setType->getObjectClassNames()[0])) {
-                continue;
+                return [];
             }
 
             $setTypeClasses[] = $setType->getObjectClassNames()[0];
