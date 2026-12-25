@@ -8,18 +8,22 @@ use PhpParser\Node;
 use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node\Stmt\ClassMethod;
 use PHPStan\PhpDocParser\Ast\PhpDoc\ReturnTagValueNode;
+use PHPStan\PhpDocParser\Ast\Type\ArrayTypeNode;
 use PHPStan\PhpDocParser\Ast\Type\GenericTypeNode;
 use PHPStan\PhpDocParser\Ast\Type\IdentifierTypeNode;
+use PHPStan\PhpDocParser\Ast\Type\TypeNode;
+use PHPStan\PhpDocParser\Ast\Type\UnionTypeNode;
 use PHPStan\Type\ObjectType;
 use Rector\BetterPhpDocParser\PhpDocInfo\PhpDocInfoFactory;
+use Rector\BetterPhpDocParser\PhpDocManipulator\PhpDocTypeChanger;
 use Rector\BetterPhpDocParser\ValueObject\Type\FullyQualifiedIdentifierTypeNode;
-use Rector\Comments\NodeDocBlock\DocBlockUpdater;
 use Rector\Doctrine\Enum\DoctrineClass;
 use Rector\Doctrine\TypedCollections\NodeAnalyzer\FreshArrayCollectionAnalyzer;
 use Rector\PhpParser\Node\BetterNodeFinder;
 use Rector\Rector\AbstractRector;
 use Rector\RuleDoc\CodeSample\CodeSample;
 use Rector\RuleDoc\RuleDefinition;
+use Rector\StaticTypeMapper\StaticTypeMapper;
 
 /**
  * @see \Rector\Doctrine\Tests\TypedCollections\Rector\ClassMethod\CollectionDocblockGenericTypeRector\CollectionDocblockGenericTypeRectorTest
@@ -30,7 +34,8 @@ final class CollectionDocblockGenericTypeRector extends AbstractRector
         private readonly BetterNodeFinder $betterNodeFinder,
         private readonly FreshArrayCollectionAnalyzer $freshArrayCollectionAnalyzer,
         private readonly PhpDocInfoFactory $phpDocInfoFactory,
-        private readonly DocBlockUpdater $docBlockUpdater
+        private readonly PhpDocTypeChanger $phpDocTypeChanger,
+        private readonly StaticTypeMapper $staticTypeMapper
     ) {
     }
 
@@ -109,8 +114,10 @@ CODE_SAMPLE
         // lets resolve docblock of this method
         $phpDocInfo = $this->phpDocInfoFactory->createFromNodeOrEmpty($node);
 
-        // already documented
-        if ($phpDocInfo->getReturnTagValue() instanceof ReturnTagValueNode) {
+        $returnTagValueNode = $phpDocInfo->getReturnTagValue();
+
+        // is known and generic? lets skip it
+        if ($returnTagValueNode instanceof ReturnTagValueNode && $returnTagValueNode->type instanceof GenericTypeNode) {
             return null;
         }
 
@@ -151,6 +158,14 @@ CODE_SAMPLE
 
         $setTypeClass = $setTypeClasses[0];
 
+        if ($returnTagValueNode instanceof ReturnTagValueNode && ! $this->isLessPreciseType(
+            $returnTagValueNode->type,
+            $setTypeClass,
+            $node
+        )) {
+            return null;
+        }
+
         // add a new one with generic type
         // find return
         // find new ArrayCollection()
@@ -162,11 +177,8 @@ CODE_SAMPLE
                 new FullyQualifiedIdentifierTypeNode($setTypeClass),
             ] // @todo resolve the class name
         );
-        $returnTagValueNode = new ReturnTagValueNode($genericTypeNode, '');
 
-        $phpDocInfo->addTagValueNode($returnTagValueNode);
-
-        $this->docBlockUpdater->updateRefactoredNodeWithPhpDocInfo($node);
+        $this->phpDocTypeChanger->changeReturnTypeNode($node, $phpDocInfo, $genericTypeNode);
 
         return $node;
     }
@@ -192,5 +204,38 @@ CODE_SAMPLE
         }
 
         return array_unique($setTypeClasses);
+    }
+
+    /**
+     * Collection, ArrayCollection, SomeClass[] of the added class, or a union of those
+     */
+    private function isLessPreciseType(TypeNode $typeNode, string $setTypeClass, ClassMethod $classMethod): bool
+    {
+        $memberTypeNodes = $typeNode instanceof UnionTypeNode ? $typeNode->types : [$typeNode];
+
+        foreach ($memberTypeNodes as $memberTypeNode) {
+            $allowedClasses = [DoctrineClass::COLLECTION, DoctrineClass::ARRAY_COLLECTION];
+
+            if ($memberTypeNode instanceof ArrayTypeNode) {
+                $memberTypeNode = $memberTypeNode->type;
+                $allowedClasses = [$setTypeClass];
+            }
+
+            if (! $memberTypeNode instanceof IdentifierTypeNode) {
+                return false;
+            }
+
+            $memberType = $this->staticTypeMapper->mapPHPStanPhpDocTypeNodeToPHPStanType($memberTypeNode, $classMethod);
+            if (! $memberType instanceof ObjectType) {
+                return false;
+            }
+
+            $memberClass = $this->nodeTypeResolver->getFullyQualifiedClassName($memberType);
+            if (! in_array($memberClass, $allowedClasses, true)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

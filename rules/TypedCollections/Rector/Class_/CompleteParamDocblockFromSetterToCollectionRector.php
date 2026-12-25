@@ -5,17 +5,12 @@ declare(strict_types=1);
 namespace Rector\Doctrine\TypedCollections\Rector\Class_;
 
 use PhpParser\Node;
-use PhpParser\Node\Expr\Assign;
-use PhpParser\Node\Expr\PropertyFetch;
-use PhpParser\Node\Expr\Variable;
 use PhpParser\Node\Stmt\Class_;
-use PhpParser\Node\Stmt\ClassMethod;
 use PHPStan\Type\Generic\GenericObjectType;
 use Rector\BetterPhpDocParser\PhpDocInfo\PhpDocInfoFactory;
 use Rector\BetterPhpDocParser\PhpDocManipulator\PhpDocTypeChanger;
 use Rector\Doctrine\CodeQuality\SetterCollectionResolver;
 use Rector\Doctrine\TypedCollections\NodeAnalyzer\EntityLikeClassDetector;
-use Rector\PhpParser\Node\BetterNodeFinder;
 use Rector\Rector\AbstractRector;
 use Rector\RuleDoc\CodeSample\CodeSample;
 use Rector\RuleDoc\RuleDefinition;
@@ -30,7 +25,6 @@ final class CompleteParamDocblockFromSetterToCollectionRector extends AbstractRe
         private readonly EntityLikeClassDetector $entityLikeClassDetector,
         private readonly PhpDocInfoFactory $phpDocInfoFactory,
         private readonly SetterCollectionResolver $setterCollectionResolver,
-        private readonly BetterNodeFinder $betterNodeFinder,
     ) {
     }
 
@@ -132,10 +126,6 @@ CODE_SAMPLE
 
             $parameterName = $this->getName($param);
 
-            if (! $this->isParamAssignedToProperty($classMethod, $parameterName)) {
-                continue;
-            }
-
             $hasChangedParamType = $this->phpDocTypeChanger->changeParamType(
                 $classMethod,
                 $phpDocInfo,
@@ -154,16 +144,5 @@ CODE_SAMPLE
         }
 
         return null;
-    }
-
-    private function isParamAssignedToProperty(ClassMethod $classMethod, string $parameterName): bool
-    {
-        return (bool) $this->betterNodeFinder->findFirst(
-            (array) $classMethod->stmts,
-            fn (Node $node): bool => $node instanceof Assign
-                && $node->var instanceof PropertyFetch
-                && $node->expr instanceof Variable
-                && $this->isName($node->expr, $parameterName)
-        );
     }
 }

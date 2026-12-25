@@ -8,10 +8,10 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\Common\Collections\ArrayCollection;
 use Rector\Doctrine\Tests\TypedCollections\Rector\ClassMethod\CollectionDocblockGenericTypeRector\Source\RandomHouse;
 
-final class SkipExistingReturnTag
+final class SkipOtherReturnTag
 {
     /**
-     * @return Collection|RandomHouse[]
+     * @return Collection|HouseInterface[] all the houses
      */
     public function getItems(): Collection
     {
