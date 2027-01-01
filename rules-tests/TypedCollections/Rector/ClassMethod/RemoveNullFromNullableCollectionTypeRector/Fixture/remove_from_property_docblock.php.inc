@@ -30,7 +30,7 @@ use Doctrine\Common\Collections\Collection;
 final class RemoveFromPropertyDocblock
 {
     /**
-     * @var \Doctrine\Common\Collections\Collection<int, string>
+     * @var Collection<int, string>
      */
     private Collection $collection;
 

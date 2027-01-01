@@ -22,11 +22,12 @@ final class CoverArrayCollection
 namespace Rector\Doctrine\Tests\TypedCollections\Rector\ClassMethod\NarrowParamUnionToCollectionRector\Fixture;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 final class CoverArrayCollection
 {
     /**
-     * @param \Doctrine\Common\Collections\Collection<int, string> $items
+     * @param Collection<int, string> $items
      */
     public function someMethod($items)
     {

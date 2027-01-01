@@ -25,6 +25,7 @@ class NoVar
 
 namespace Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Fixture\ManyToMany;
 
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Source\Training;
 
@@ -35,12 +36,12 @@ class NoVar
 {
     /**
      * @ORM\ManyToMany(targetEntity=Training::class, mappedBy="trainer")
-     * @var \Doctrine\Common\Collections\Collection<int, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Source\Training>
+     * @var Collection<int, Training>
      */
     private $trainings = [];
 
     /**
-     * @var \Doctrine\Common\Collections\Collection<int, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Source\Training>
+     * @var Collection<int, Training>
      */
     #[ORM\ManyToMany(targetEntity:Training::class, mappedBy:"trainer")]
     private $practices = [];

@@ -27,12 +27,13 @@ namespace Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyD
 use Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Source\Training;
 use Doctrine\ODM\MongoDB\Mapping\Annotations\Document;
 use Doctrine\ODM\MongoDB\Mapping\Annotations\ReferenceMany;
+use Doctrine\Common\Collections\Collection;
 
 #[Document]
 final class OdmMany
 {
     /**
-     * @var \Doctrine\Common\Collections\Collection<int, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Source\Training>
+     * @var Collection<int, Training>
      */
     #[ReferenceMany(targetDocument: Training::class)]
     private $items = [];

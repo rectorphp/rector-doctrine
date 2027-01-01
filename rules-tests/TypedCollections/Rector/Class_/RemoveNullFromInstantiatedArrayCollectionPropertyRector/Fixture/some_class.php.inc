@@ -30,7 +30,7 @@ use Doctrine\ORM\Mapping\Entity;
 #[Entity]
 class SomeClass
 {
-    private \Doctrine\Common\Collections\Collection $trainings;
+    private Collection $trainings;
 
     public function __construct()
     {

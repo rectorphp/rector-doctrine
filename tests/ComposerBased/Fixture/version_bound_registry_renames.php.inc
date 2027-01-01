@@ -36,11 +36,10 @@ namespace Rector\Doctrine\Tests\ComposerBased\Fixture;
 
 use Doctrine\Bundle\DoctrineBundle\Registry;
 use Doctrine\Persistence\ManagerRegistry;
-use Symfony\Bridge\Doctrine\RegistryInterface;
 
 final class VersionBoundRegistryRenames
 {
-    public function run(Registry $registry, ManagerRegistry $managerRegistry, \Doctrine\Persistence\ManagerRegistry $registryInterface, SomeService $someService)
+    public function run(Registry $registry, ManagerRegistry $managerRegistry, ManagerRegistry $registryInterface, SomeService $someService)
     {
         $registry->getManager();
         $registry->getManagerForClass('SomeEntity');

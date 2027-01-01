@@ -25,7 +25,7 @@ use Rector\Doctrine\Tests\TypedCollections\Rector\Property\NarrowPropertyUnionTo
 final class NarrowIntersection
 {
     /**
-     * @var \Doctrine\Common\Collections\Collection<SomeIterableObject>
+     * @var Collection<SomeIterableObject>
      */
     public $items;
 }

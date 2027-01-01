@@ -23,6 +23,7 @@ class VarWithoutCollection
 
 namespace Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Fixture\ManyToMany;
 
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Source\Training;
 
@@ -33,7 +34,7 @@ class VarWithoutCollection
 {
     /**
      * @ORM\ManyToMany(targetEntity=Training::class, mappedBy="trainer")
-     * @var \Doctrine\Common\Collections\Collection<int, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Source\Training>
+     * @var Collection<int, Training>
      */
     private $trainings = [];
 }

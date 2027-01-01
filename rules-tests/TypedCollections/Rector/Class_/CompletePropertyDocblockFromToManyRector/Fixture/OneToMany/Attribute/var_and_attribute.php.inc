@@ -35,7 +35,7 @@ use Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocbloc
 class VarAndAttribute
 {
     /**
-     * @var \Doctrine\Common\Collections\Collection<int, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Source\Training>
+     * @var Collection<int, Training>
      */
     #[ORM\OneToMany(targetEntity:Training::class, mappedBy:"trainer")]
     private $trainings = [];

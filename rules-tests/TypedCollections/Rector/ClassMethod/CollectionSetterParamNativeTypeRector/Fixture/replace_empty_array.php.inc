@@ -36,7 +36,7 @@ final class ReplaceEmptyArray
     /**
      * @param Collection<int, string> $items
      */
-    public function setItems(\Doctrine\Common\Collections\Collection $items): void
+    public function setItems(Collection $items): void
     {
         $this->items = $items;
     }

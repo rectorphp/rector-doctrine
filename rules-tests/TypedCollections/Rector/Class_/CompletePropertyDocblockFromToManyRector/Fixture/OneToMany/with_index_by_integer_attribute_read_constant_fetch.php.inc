@@ -40,13 +40,13 @@ use Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocbloc
 class WithIndexByIntegerAttributeReadConstantFetch
 {
     /**
-     * @var \Doctrine\Common\Collections\Collection<string, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Source\TrainingWithIntegerIdAttributeConstantFetch>
+     * @var Collection<string, TrainingWithIntegerIdAttributeConstantFetch>
      */
     #[ORM\OneToMany(targetEntity: TrainingWithIntegerIdAttributeConstantFetch::class, mappedBy: 'trainer', indexBy: 'id')]
     private $trainings = [];
 
     /**
-     * @var \Doctrine\Common\Collections\Collection<int, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Source\TrainingWithIntegerIdAttributeConstantFetch>
+     * @var Collection<int, TrainingWithIntegerIdAttributeConstantFetch>
      */
     #[ORM\OneToMany(targetEntity: TrainingWithIntegerIdAttributeConstantFetch::class, mappedBy: 'trainer', indexBy: 'id2')]
     private $trainings2 = [];

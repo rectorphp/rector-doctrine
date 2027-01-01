@@ -41,7 +41,7 @@ class DoNotPrependSlash
      * @ORM\JoinColumn(name="data_id", nullable=true)
      * @var User
      */
-    private ?\Acme\Entity\User $user = null;
+    private ?User $user = null;
 }
 
 ?>

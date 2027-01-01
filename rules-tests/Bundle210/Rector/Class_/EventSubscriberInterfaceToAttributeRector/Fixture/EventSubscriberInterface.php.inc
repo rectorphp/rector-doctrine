@@ -52,11 +52,12 @@ use Doctrine\ORM\Event\PostFlushEventArgs;
 use Doctrine\ORM\Event\PrePersistEventArgs;
 use Doctrine\ORM\Event\PostUpdateEventArgs;
 use Doctrine\ORM\Events;
+use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 
-#[\Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener(event: Events::postUpdate)]
-#[\Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener(event: Events::prePersist)]
-#[\Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener(event: 'postPersist')]
-#[\Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener(event: Events::postFlush)]
+#[AsDoctrineListener(event: Events::postUpdate)]
+#[AsDoctrineListener(event: Events::prePersist)]
+#[AsDoctrineListener(event: 'postPersist')]
+#[AsDoctrineListener(event: Events::postFlush)]
 class MyEventSubscriber
 {
     public function postUpdate(PostUpdateEventArgs $args)

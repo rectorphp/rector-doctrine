@@ -22,6 +22,7 @@ final class RenamesAvailableInDbal3
 
 namespace Rector\Doctrine\Tests\ComposerBasedDbal36\Fixture;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Statement;
 
@@ -32,7 +33,7 @@ final class RenamesAvailableInDbal3
         $schemaManager = $connection->createSchemaManager();
         $result = $statement->executeQuery();
 
-        return [$schemaManager, $result, \Doctrine\DBAL\ArrayParameterType::STRING, \Doctrine\DBAL\ArrayParameterType::INTEGER];
+        return [$schemaManager, $result, ArrayParameterType::STRING, ArrayParameterType::INTEGER];
     }
 }
 

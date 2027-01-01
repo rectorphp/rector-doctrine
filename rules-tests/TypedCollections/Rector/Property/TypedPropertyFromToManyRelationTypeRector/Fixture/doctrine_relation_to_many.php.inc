@@ -30,16 +30,17 @@ namespace Rector\Doctrine\Tests\TypedCollections\Rector\Property\TypedPropertyFr
 
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 class DoctrineRelationToMany
 {
     /**
      * @ORM\ManyToMany(targetEntity="App\Car")
      */
-    private \Doctrine\Common\Collections\Collection $cars;
+    private Collection $cars;
 
     #[ORM\OneToMany(targetEntity: "App\Product")]
-    private \Doctrine\Common\Collections\Collection $items;
+    private Collection $items;
 
     public function __construct()
     {

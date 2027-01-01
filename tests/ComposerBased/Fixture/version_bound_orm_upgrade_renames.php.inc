@@ -32,25 +32,26 @@ final class VersionBoundOrmUpgradeRenames
 namespace Rector\Doctrine\Tests\ComposerBased\Fixture;
 
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Mapping\Driver\DriverChain;
-use Doctrine\ORM\Mapping\ReflectionEnumProperty;
-use Doctrine\ORM\Proxy\Proxy;
 use Doctrine\ORM\Query;
 use Doctrine\ORM\Query\TreeWalkerAdapter;
 use Doctrine\ORM\Tools\Pagination\Paginator;
+use Doctrine\ORM\Tools\Pagination\PaginatorInterface;
+use Doctrine\Persistence\Mapping\Driver\MappingDriverChain;
+use Doctrine\Persistence\Proxy;
+use Doctrine\Persistence\Reflection\EnumReflectionProperty;
 
 final class VersionBoundOrmUpgradeRenames
 {
     public function run(EntityManagerInterface $entityManager, Query $query, TreeWalkerAdapter $treeWalker, object $entity)
     {
-        $query->setHint(\Doctrine\ORM\Tools\Pagination\PaginatorInterface::HINT_ENABLE_DISTINCT, false);
+        $query->setHint(PaginatorInterface::HINT_ENABLE_DISTINCT, false);
         $queryComponents = $treeWalker->getQueryComponents();
 
         $entityManager->flush();
 
-        $isProxy = $entity instanceof \Doctrine\Persistence\Proxy;
-        $driverChain = new \Doctrine\Persistence\Mapping\Driver\MappingDriverChain();
-        $enumProperty = new \Doctrine\Persistence\Reflection\EnumReflectionProperty(new \ReflectionProperty($entity, 'status'), \stdClass::class);
+        $isProxy = $entity instanceof Proxy;
+        $driverChain = new MappingDriverChain();
+        $enumProperty = new EnumReflectionProperty(new \ReflectionProperty($entity, 'status'), \stdClass::class);
     }
 }
 

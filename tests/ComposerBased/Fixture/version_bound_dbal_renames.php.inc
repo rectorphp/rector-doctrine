@@ -46,13 +46,18 @@ final class VersionBoundDbalRenames
 
 namespace Rector\Doctrine\Tests\ComposerBased\Fixture;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
-use Doctrine\DBAL\Platforms\MySQL57Platform;
+use Doctrine\DBAL\Platforms\DateIntervalUnit;
+use Doctrine\DBAL\Platforms\MySQLPlatform;
+use Doctrine\DBAL\Platforms\TrimMode;
 use Doctrine\DBAL\Schema\AbstractSchemaManager;
 use Doctrine\DBAL\Schema\Comparator;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\DBAL\Schema\Table;
+use Doctrine\DBAL\TransactionIsolationLevel;
 
 final class VersionBoundDbalRenames
 {
@@ -64,10 +69,10 @@ final class VersionBoundDbalRenames
         Table $table,
         AbstractPlatform $platform
     ) {
-        $connection->setTransactionIsolation(\Doctrine\DBAL\TransactionIsolationLevel::READ_COMMITTED);
-        $dateUnit = \Doctrine\DBAL\Platforms\DateIntervalUnit::DAY;
-        $trimMode = \Doctrine\DBAL\Platforms\TrimMode::LEADING;
-        $arrayType = \Doctrine\DBAL\ArrayParameterType::ASCII;
+        $connection->setTransactionIsolation(TransactionIsolationLevel::READ_COMMITTED);
+        $dateUnit = DateIntervalUnit::DAY;
+        $trimMode = TrimMode::LEADING;
+        $arrayType = ArrayParameterType::ASCII;
 
         $expressionBuilder = $connection->createExpressionBuilder();
         $schemaDiff = $comparator->compareSchemas($schema, $schema);
@@ -78,9 +83,9 @@ final class VersionBoundDbalRenames
         $views = $schemaManager->introspectViews();
         $sequences = $schemaManager->introspectSequences();
 
-        $isMySQL = $platform instanceof \Doctrine\DBAL\Platforms\MySQLPlatform;
+        $isMySQL = $platform instanceof MySQLPlatform;
 
-        $connection->executeQuery('SELECT * FROM user WHERE id = ?', [1], [\Doctrine\DBAL\ParameterType::INTEGER]);
+        $connection->executeQuery('SELECT * FROM user WHERE id = ?', [1], [ParameterType::INTEGER]);
     }
 }
 

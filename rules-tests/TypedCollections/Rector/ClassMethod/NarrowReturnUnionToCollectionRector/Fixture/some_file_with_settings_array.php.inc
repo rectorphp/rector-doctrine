@@ -26,7 +26,7 @@ use Doctrine\Common\Collections\Collection;
 final class SomePropertyWithManyTypes
 {
     /**
-     * @return \Doctrine\Common\Collections\Collection<int, string>
+     * @return Collection<int, string>
      */
     public function someMethod()
     {

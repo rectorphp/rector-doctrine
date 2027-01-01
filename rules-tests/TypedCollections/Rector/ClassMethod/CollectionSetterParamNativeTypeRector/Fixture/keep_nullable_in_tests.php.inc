@@ -33,7 +33,7 @@ final class KeepNullableInTests extends TestCase
     /**
      * @param Collection<int, string> $items
      */
-    public function tests(?\Doctrine\Common\Collections\Collection $items = null): void
+    public function tests(?Collection $items = null): void
     {
     }
 }

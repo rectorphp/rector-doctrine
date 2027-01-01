@@ -46,7 +46,7 @@ class Trainer
     private $trainings = [];
 
     /**
-     * @return \Doctrine\Common\Collections\Collection<string, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompleteReturnDocblockFromToManyRector\Source\Training>
+     * @return Collection<string, Training>
      */
     public function getTrainings()
     {

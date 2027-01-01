@@ -19,11 +19,12 @@ final class SomePropertyWithManyTypes
 namespace Rector\Doctrine\Tests\TypedCollections\Rector\Property\NarrowPropertyUnionToCollectionRector\Fixture;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 final class SomePropertyWithManyTypes
 {
     /**
-     * @var \Doctrine\Common\Collections\Collection<int>|null
+     * @var Collection<int>|null
      */
     public $items;
 }

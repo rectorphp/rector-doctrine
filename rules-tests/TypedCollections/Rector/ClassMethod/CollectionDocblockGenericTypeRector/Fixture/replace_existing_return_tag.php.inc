@@ -37,7 +37,7 @@ use Rector\Doctrine\Tests\TypedCollections\Rector\ClassMethod\CollectionDocblock
 final class ReplaceExistingReturnTag
 {
     /**
-     * @return \Doctrine\Common\Collections\Collection<int, \Rector\Doctrine\Tests\TypedCollections\Rector\ClassMethod\CollectionDocblockGenericTypeRector\Source\RandomHouse> all the houses
+     * @return Collection<int, RandomHouse> all the houses
      */
     public function getItems(): Collection
     {

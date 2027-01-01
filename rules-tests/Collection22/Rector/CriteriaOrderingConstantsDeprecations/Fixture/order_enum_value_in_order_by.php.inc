@@ -12,6 +12,6 @@ $criteria = Criteria::create()->orderBy(['dateAdded' => Order::Descending->value
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\Common\Collections\Order;
 
-$criteria = Criteria::create()->orderBy(['dateAdded' => \Doctrine\Common\Collections\Order::Descending, 'id' => \Doctrine\Common\Collections\Order::Ascending]);
+$criteria = Criteria::create()->orderBy(['dateAdded' => Order::Descending, 'id' => Order::Ascending]);
 
 ?>

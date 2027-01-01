@@ -10,8 +10,9 @@ $criteria->orderBy(['param1' => \Doctrine\Common\Collections\Order::Ascending, '
 <?php
 
 use Doctrine\Common\Collections\Criteria;
+use Doctrine\Common\Collections\Order;
 
 $criteria = new Criteria();
-$criteria->orderBy(['param1' => \Doctrine\Common\Collections\Order::Ascending, 'param2' => \Doctrine\Common\Collections\Order::Descending, 'param3' => \Doctrine\Common\Collections\Order::Ascending]);
+$criteria->orderBy(['param1' => \Doctrine\Common\Collections\Order::Ascending, 'param2' => Order::Descending, 'param3' => Order::Ascending]);
 
 ?>

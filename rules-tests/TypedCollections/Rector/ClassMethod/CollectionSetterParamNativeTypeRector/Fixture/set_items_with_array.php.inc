@@ -33,7 +33,7 @@ interface SetItemsWithArray
     /**
      * @param Collection<int, string> $items
      */
-    public function setItems($values, \Doctrine\Common\Collections\Collection $items): void;
+    public function setItems($values, Collection $items): void;
 }
 
 ?>

@@ -25,15 +25,16 @@ abstract class RemoveNullableOnParamArray
 namespace Rector\Doctrine\Tests\Set\TypedCollectionsWithoutImportNames\Fixture;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Rector\Doctrine\Tests\Set\TypedCollections\Source\SomeItem;
 
 abstract class RemoveNullableOnParamArray
 {
 
     /**
-     * @param \Doctrine\Common\Collections\Collection<int, SomeItem> $items
+     * @param Collection<int, SomeItem> $items
      */
-    public function handleAllocations(int $counter, \Doctrine\Common\Collections\Collection $items): void
+    public function handleAllocations(int $counter, Collection $items): void
     {
         foreach ($items as $item) {
         }

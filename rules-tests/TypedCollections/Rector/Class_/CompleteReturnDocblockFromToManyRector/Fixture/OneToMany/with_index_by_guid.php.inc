@@ -31,6 +31,7 @@ class WithIndexByGuid
 
 namespace Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompleteReturnDocblockFromToManyRector\Fixture\OneToMany;
 
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompleteReturnDocblockFromToManyRector\Source\TrainingWithGuidId;
 
@@ -44,7 +45,7 @@ class WithIndexByGuid
     private $slugTrainings;
 
     /**
-     * @return \Doctrine\Common\Collections\Collection<string, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompleteReturnDocblockFromToManyRector\Source\TrainingWithGuidId>
+     * @return Collection<string, TrainingWithGuidId>
      */
     public function getTrainings()
     {
@@ -52,7 +53,7 @@ class WithIndexByGuid
     }
 
     /**
-     * @return \Doctrine\Common\Collections\Collection<string, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompleteReturnDocblockFromToManyRector\Source\TrainingWithGuidId>
+     * @return Collection<string, TrainingWithGuidId>
      */
     public function getSlugTrainings()
     {

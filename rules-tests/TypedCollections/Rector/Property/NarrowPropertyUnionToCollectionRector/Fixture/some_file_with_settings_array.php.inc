@@ -23,7 +23,7 @@ use Doctrine\Common\Collections\Collection;
 final class SomePropertyWithManyTypes
 {
     /**
-     * @var \Doctrine\Common\Collections\Collection<int, int>
+     * @var Collection<int, int>
      */
     public $items;
 }

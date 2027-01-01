@@ -47,7 +47,7 @@ final class ParamInNewArrayCollection
     private $trainings = [];
 
     /**
-     * @param \Doctrine\Common\Collections\Collection<int, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompleteParamDocblockFromSetterToCollectionRector\Source\Training> $trainings
+     * @param Collection<int, Training> $trainings
      */
     public function setTrainings($trainings): void
     {

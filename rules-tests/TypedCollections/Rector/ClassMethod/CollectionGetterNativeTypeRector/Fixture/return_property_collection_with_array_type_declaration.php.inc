@@ -36,7 +36,7 @@ final class ReturnPropertyCollectionWithArrayTypeDeclaration
      */
     public $items;
 
-    public function getItems(): \Doctrine\Common\Collections\Collection
+    public function getItems(): Collection
     {
         return $this->items;
     }

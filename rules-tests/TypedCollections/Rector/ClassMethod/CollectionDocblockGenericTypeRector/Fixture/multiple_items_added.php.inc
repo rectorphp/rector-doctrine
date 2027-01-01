@@ -36,7 +36,7 @@ use Rector\Doctrine\Tests\TypedCollections\Rector\ClassMethod\CollectionDocblock
 final class MultipleItemsAdded
 {
     /**
-     * @return \Doctrine\Common\Collections\Collection<int, \Rector\Doctrine\Tests\TypedCollections\Rector\ClassMethod\CollectionDocblockGenericTypeRector\Source\RandomHouse>
+     * @return Collection<int, RandomHouse>
      */
     public function getItems(): Collection
     {

@@ -24,11 +24,11 @@ final class VersionBoundMigrations extends AbstractMigration
 
 namespace Rector\Doctrine\Tests\ComposerBased\Fixture;
 
-use Doctrine\DBAL\Migrations\AbstractMigration;
-use Doctrine\DBAL\Migrations\IrreversibleMigrationException;
 use Doctrine\DBAL\Schema\Schema;
+use Doctrine\Migrations\AbstractMigration;
+use Doctrine\Migrations\Exception\IrreversibleMigration;
 
-final class VersionBoundMigrations extends \Doctrine\Migrations\AbstractMigration
+final class VersionBoundMigrations extends AbstractMigration
 {
     public function up(Schema $schema): void
     {
@@ -36,7 +36,7 @@ final class VersionBoundMigrations extends \Doctrine\Migrations\AbstractMigratio
 
     public function down(Schema $schema): void
     {
-        throw new \Doctrine\Migrations\Exception\IrreversibleMigration();
+        throw new IrreversibleMigration();
     }
 }
 

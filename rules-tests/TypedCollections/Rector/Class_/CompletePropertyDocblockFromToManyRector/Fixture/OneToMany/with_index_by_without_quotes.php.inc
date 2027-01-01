@@ -35,7 +35,7 @@ class WithIndexByWithoutQuotes
 {
     /**
      * @ORM\OneToMany(targetEntity=Training::class, mappedBy="trainer", indexBy="id")
-     * @var \Doctrine\Common\Collections\Collection<string, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Source\Training>
+     * @var Collection<string, Training>
      */
     private $trainings = [];
 }

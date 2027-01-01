@@ -21,12 +21,13 @@ final class NativeReturnNullableArrayCollection
 namespace Rector\Doctrine\Tests\TypedCollections\Rector\ClassMethod\NarrowArrayCollectionToCollectionRector\Fixture;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 final class NativeReturnNullableArrayCollection
 {
     private $items;
 
-    public function someMethod(): ?\Doctrine\Common\Collections\Collection
+    public function someMethod(): ?Collection
     {
         return $this->items;
     }

@@ -20,15 +20,15 @@ final class VersionBoundOdmRenames
 
 namespace Rector\Doctrine\Tests\ComposerBased\Fixture;
 
-use Doctrine\ODM\MongoDB\Aggregation\Stage\Match;
-use Doctrine\ODM\MongoDB\Mapping\Annotations\EncryptQuery;
+use Doctrine\ODM\MongoDB\Aggregation\Stage\MatchStage;
+use Doctrine\ODM\MongoDB\Mapping\EncryptQuery;
 use Doctrine\ODM\MongoDB\Types\Type;
 
 final class VersionBoundOdmRenames
 {
-    public function run(\Doctrine\ODM\MongoDB\Aggregation\Stage\MatchStage $match)
+    public function run(MatchStage $match)
     {
-        return [Type::BOOL, Type::INT, Type::INT, \Doctrine\ODM\MongoDB\Mapping\EncryptQuery::Equality];
+        return [Type::BOOL, Type::INT, Type::INT, EncryptQuery::Equality];
     }
 }
 

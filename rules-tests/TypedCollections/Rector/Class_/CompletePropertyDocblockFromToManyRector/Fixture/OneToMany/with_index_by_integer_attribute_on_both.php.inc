@@ -34,7 +34,7 @@ use Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocbloc
 class WithIndexByIntegerAttributeOnBoth
 {
     /**
-     * @var \Doctrine\Common\Collections\Collection<int, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Source\TrainingWithIntegerIdAttribute>
+     * @var Collection<int, TrainingWithIntegerIdAttribute>
      */
     #[ORM\OneToMany(targetEntity: TrainingWithIntegerIdAttribute::class, mappedBy: 'trainer', indexBy: 'id')]
     private $trainings = [];

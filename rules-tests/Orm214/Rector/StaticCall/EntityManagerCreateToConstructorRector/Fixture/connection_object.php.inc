@@ -31,8 +31,8 @@ final class ConnectionObject
 {
     public function run(Connection $connection, Configuration $config, EventManager $eventManager): void
     {
-        $entityManager = new \Doctrine\ORM\EntityManager($connection, $config);
-        $entityManager = new \Doctrine\ORM\EntityManager($connection, $config, $eventManager);
+        $entityManager = new EntityManager($connection, $config);
+        $entityManager = new EntityManager($connection, $config, $eventManager);
     }
 }
 

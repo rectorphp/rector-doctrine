@@ -16,10 +16,11 @@ final class PropertyTypeUnion
 namespace Rector\Doctrine\Tests\TypedCollections\Rector\ClassMethod\NarrowArrayCollectionToCollectionRector\Fixture;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 final class PropertyTypeUnion
 {
-    private \Doctrine\Common\Collections\Collection|array $items;
+    private Collection|array $items;
 }
 
 ?>

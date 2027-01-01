@@ -20,11 +20,12 @@ final class VersionBoundOrmIdGenerator extends AbstractIdGenerator
 namespace Rector\Doctrine\Tests\ComposerBased\Fixture;
 
 use Doctrine\ORM\EntityManager;
+use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Id\AbstractIdGenerator;
 
 final class VersionBoundOrmIdGenerator extends AbstractIdGenerator
 {
-    public function generateId(\Doctrine\ORM\EntityManagerInterface $em, $entity)
+    public function generateId(EntityManagerInterface $em, $entity)
     {
         return 1;
     }

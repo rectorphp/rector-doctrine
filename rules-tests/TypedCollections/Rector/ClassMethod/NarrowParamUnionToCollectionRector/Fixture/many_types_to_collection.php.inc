@@ -32,7 +32,7 @@ final class ManyTypesToCollection
     private $items;
 
     /**
-     * @param \Doctrine\Common\Collections\Collection<int, AnyEntity> $items
+     * @param Collection<int, AnyEntity> $items
      */
     public function setProductSettings(Collection $items): void
     {

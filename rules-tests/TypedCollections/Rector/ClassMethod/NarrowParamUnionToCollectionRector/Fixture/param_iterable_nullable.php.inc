@@ -28,7 +28,7 @@ use Rector\Doctrine\Tests\TypedCollections\Rector\ClassMethod\NarrowParamUnionTo
 final class ParamIterableNullable
 {
     /**
-     * @param \Doctrine\Common\Collections\Collection<int, AnyEntity> $items
+     * @param Collection<int, AnyEntity> $items
      */
     public function someMethod(Collection $items)
     {

@@ -25,7 +25,7 @@ use Doctrine\Common\Collections\Collection;
 final class ExtraNullOnClearPropertyType
 {
     /**
-     * @var \Doctrine\Common\Collections\Collection<int>
+     * @var Collection<int>
      */
     public Collection $items;
 }

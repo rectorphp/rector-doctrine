@@ -48,7 +48,7 @@ final class ParamWithoutArray
     private $trainings = [];
 
     /**
-     * @param \Doctrine\Common\Collections\Collection<int, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompleteParamDocblockFromSetterToCollectionRector\Source\Training> $collection
+     * @param Collection<int, Training> $collection
      */
     public function setTrainings($collection): void
     {

@@ -24,8 +24,8 @@ abstract class RemoveNullableOnParamArray
 
 namespace Rector\Doctrine\Tests\Set\TypedCollections\Fixture;
 
-use Doctrine\Common\Collections\Collection;
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Rector\Doctrine\Tests\Set\TypedCollections\Source\SomeItem;
 
 abstract class RemoveNullableOnParamArray
