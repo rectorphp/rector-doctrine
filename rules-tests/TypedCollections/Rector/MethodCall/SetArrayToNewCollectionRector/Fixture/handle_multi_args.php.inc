@@ -23,6 +23,7 @@ final class HandleMultiArgs
 
 namespace Rector\Doctrine\Tests\TypedCollections\Rector\MethodCall\SetArrayToNewCollectionRector\Fixture;
 
+use Doctrine\Common\Collections\ArrayCollection;
 use Rector\Doctrine\Tests\TypedCollections\Rector\MethodCall\SetArrayToNewCollectionRector\Source\ItemType;
 use Rector\Doctrine\Tests\TypedCollections\Rector\MethodCall\SetArrayToNewCollectionRector\Source\SomeClassWithSetter;
 
@@ -34,7 +35,7 @@ final class HandleMultiArgs
         $nextVariable = [new ItemType(), new ItemType()];
 
         $someClassWithSetter = new SomeClassWithSetter();
-        $someClassWithSetter->setItems(new \Doctrine\Common\Collections\ArrayCollection($someVariable), new \Doctrine\Common\Collections\ArrayCollection($nextVariable));
+        $someClassWithSetter->setItems(new ArrayCollection($someVariable), new ArrayCollection($nextVariable));
     }
 }
 

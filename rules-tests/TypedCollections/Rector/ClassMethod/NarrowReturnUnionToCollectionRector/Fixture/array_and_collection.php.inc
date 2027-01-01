@@ -21,11 +21,12 @@ final class ArrayAndCollection
 namespace Rector\Doctrine\Tests\TypedCollections\Rector\ClassMethod\NarrowReturnUnionToCollectionRector\Fixture;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 final class ArrayAndCollection
 {
     /**
-     * @return \Doctrine\Common\Collections\Collection
+     * @return Collection
      */
     public function someMethod()
     {

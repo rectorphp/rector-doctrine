@@ -29,7 +29,7 @@ final class CollectionOfSuperClass
     /**
      * @\Doctrine\ODM\MongoDB\Mapping\Annotations\EmbedMany()
      */
-    private \Doctrine\Common\Collections\Collection $trainingTerms;
+    private Collection $trainingTerms;
 
     public function __construct()
     {

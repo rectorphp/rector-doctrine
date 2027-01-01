@@ -19,7 +19,7 @@ use Doctrine\Common\Collections\Collection;
 
 final class UnionNativeType
 {
-    private \Doctrine\Common\Collections\Collection $keyValues;
+    private Collection $keyValues;
 }
 
 ?>

@@ -15,8 +15,9 @@ final class SomeGenerator extends AbstractIdGenerator
 namespace Rector\Doctrine\Tests\Odm21\Rector\Class_\IdGeneratorParentToInterfaceRector\Fixture;
 
 use Doctrine\ODM\MongoDB\Id\AbstractIdGenerator;
+use Doctrine\ODM\MongoDB\Id\IdGenerator;
 
-final class SomeGenerator implements \Doctrine\ODM\MongoDB\Id\IdGenerator
+final class SomeGenerator implements IdGenerator
 {
 }
 

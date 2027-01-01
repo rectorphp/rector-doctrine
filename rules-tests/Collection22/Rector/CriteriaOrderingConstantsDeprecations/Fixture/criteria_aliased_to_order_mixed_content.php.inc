@@ -10,8 +10,9 @@ $crit->orderBy(['param1' => \Doctrine\Common\Collections\Order::Ascending, 'para
 <?php
 
 use Doctrine\Common\Collections\Criteria as SomeAliasedCriteria;
+use Doctrine\Common\Collections\Order;
 
 $crit = new SomeAliasedCriteria();
-$crit->orderBy(['param1' => \Doctrine\Common\Collections\Order::Ascending, 'param2' => \Doctrine\Common\Collections\Order::Descending, 'param3' => \Doctrine\Common\Collections\Order::Ascending]);
+$crit->orderBy(['param1' => \Doctrine\Common\Collections\Order::Ascending, 'param2' => Order::Descending, 'param3' => Order::Ascending]);
 
 ?>

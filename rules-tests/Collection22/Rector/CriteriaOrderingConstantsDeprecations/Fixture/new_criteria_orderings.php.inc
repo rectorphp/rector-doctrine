@@ -12,6 +12,6 @@ $criteria = new Criteria(null, ['id' => Criteria::ASC, 'name' => 'desc', 'dateAd
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\Common\Collections\Order;
 
-$criteria = new Criteria(null, ['id' => \Doctrine\Common\Collections\Order::Ascending, 'name' => \Doctrine\Common\Collections\Order::Descending, 'dateAdded' => \Doctrine\Common\Collections\Order::Descending]);
+$criteria = new Criteria(null, ['id' => Order::Ascending, 'name' => Order::Descending, 'dateAdded' => Order::Descending]);
 
 ?>

@@ -37,7 +37,7 @@ final class PropertyWithOtherDoc
 {
     /**
      * @MongoDB\EmbedMany()
-     * @var \Doctrine\Common\Collections\Collection<int, string>
+     * @var Collection<int, string>
      * @Assert\Valid()
      */
     private Collection $collection;

@@ -21,11 +21,12 @@ final class ParamArrayCollection
 namespace Rector\Doctrine\Tests\TypedCollections\Rector\ClassMethod\NarrowArrayCollectionToCollectionRector\Fixture;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 final class ParamArrayCollection
 {
     /**
-     * @param \Doctrine\Common\Collections\Collection $items
+     * @param Collection $items
      */
     public function someMethod($items)
     {

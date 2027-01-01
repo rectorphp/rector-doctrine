@@ -51,6 +51,12 @@ class TestMigration
 namespace Rector\Doctrine\Tests\Dbal32\Rector\Identical\PlatformGetNameToInstanceofRector;
 
 use Doctrine\DBAL\Platforms\AbstractPlatform;
+use Doctrine\DBAL\Platforms\DB2Platform;
+use Doctrine\DBAL\Platforms\MySQLPlatform;
+use Doctrine\DBAL\Platforms\OraclePlatform;
+use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
+use Doctrine\DBAL\Platforms\SqlitePlatform;
+use Doctrine\DBAL\Platforms\SQLServerPlatform;
 
 class TestMigration
 {
@@ -59,31 +65,31 @@ class TestMigration
 
     public function run(): void
     {
-        if ($this->platform instanceof \Doctrine\DBAL\Platforms\PostgreSQLPlatform) {
+        if ($this->platform instanceof PostgreSQLPlatform) {
             echo "Is Postgres";
         }
 
-        if ($this->platform instanceof \Doctrine\DBAL\Platforms\PostgreSQLPlatform) {
+        if ($this->platform instanceof PostgreSQLPlatform) {
             echo "Is Postgres";
         }
 
-        if ($this->platform instanceof \Doctrine\DBAL\Platforms\MySQLPlatform) {
+        if ($this->platform instanceof MySQLPlatform) {
             echo "Is MySQL";
         }
 
-        if ($this->platform instanceof \Doctrine\DBAL\Platforms\SqlitePlatform) {
+        if ($this->platform instanceof SqlitePlatform) {
             echo "Is SQLite";
         }
 
-        if ($this->platform instanceof \Doctrine\DBAL\Platforms\OraclePlatform) {
+        if ($this->platform instanceof OraclePlatform) {
             echo "Is Oracle";
         }
 
-        if ($this->platform instanceof \Doctrine\DBAL\Platforms\SQLServerPlatform) {
+        if ($this->platform instanceof SQLServerPlatform) {
             echo "Is SQL Server";
         }
 
-        if ($this->platform instanceof \Doctrine\DBAL\Platforms\DB2Platform) {
+        if ($this->platform instanceof DB2Platform) {
             echo "Is DB2";
         }
 
@@ -92,3 +98,4 @@ class TestMigration
         }
     }
 }
+

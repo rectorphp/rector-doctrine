@@ -21,16 +21,16 @@ final class VersionBoundPersistenceBundleRenames
 
 namespace Rector\Doctrine\Tests\ComposerBased\Fixture;
 
-use Doctrine\Bundle\DoctrineBundle\Mapping\ContainerAwareEntityListenerResolver;
-use Doctrine\Persistence\Reflection\RuntimePublicReflectionProperty;
-use Doctrine\Persistence\Reflection\TypedNoDefaultRuntimePublicReflectionProperty;
+use Doctrine\Bundle\DoctrineBundle\Mapping\ContainerEntityListenerResolver;
+use Doctrine\Persistence\Reflection\RuntimeReflectionProperty;
+use Doctrine\Persistence\Reflection\TypedNoDefaultReflectionProperty;
 
 final class VersionBoundPersistenceBundleRenames
 {
-    public function run(\Doctrine\Bundle\DoctrineBundle\Mapping\ContainerEntityListenerResolver $resolver)
+    public function run(ContainerEntityListenerResolver $resolver)
     {
-        $property = new \Doctrine\Persistence\Reflection\RuntimeReflectionProperty(self::class, 'name');
-        $typedProperty = new \Doctrine\Persistence\Reflection\TypedNoDefaultReflectionProperty(self::class, 'name');
+        $property = new RuntimeReflectionProperty(self::class, 'name');
+        $typedProperty = new TypedNoDefaultReflectionProperty(self::class, 'name');
     }
 }
 

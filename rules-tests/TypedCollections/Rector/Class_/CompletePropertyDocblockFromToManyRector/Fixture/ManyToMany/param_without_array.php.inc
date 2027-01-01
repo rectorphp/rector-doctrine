@@ -42,7 +42,7 @@ final class ParamWithoutArray
 {
     /**
      * @ORM\ManyToMany(targetEntity=Training::class, mappedBy="trainer")
-     * @var \Doctrine\Common\Collections\Collection<int, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Source\Training>
+     * @var Collection<int, Training>
      */
     private $trainings = [];
 

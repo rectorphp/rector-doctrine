@@ -33,7 +33,7 @@ final class SomeFileWithSettingsArray
     public $items;
 
     /**
-     * @return \Doctrine\Common\Collections\Collection<int, string>
+     * @return Collection<int, string>
      */
     public function getItems(): Collection
     {

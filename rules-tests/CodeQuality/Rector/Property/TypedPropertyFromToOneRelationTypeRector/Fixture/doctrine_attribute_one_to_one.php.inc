@@ -25,7 +25,7 @@ use Doctrine\ORM\Mapping as ORM;
 class DoctrineOneToOne
 {
     #[ORM\OneToOne(targetEntity: Company::class)]
-    private ?\Rector\Doctrine\Tests\CodeQuality\Rector\Property\TypedPropertyFromToOneRelationTypeRector\Source\Company $company = null;
+    private ?Company $company = null;
 }
 
 ?>

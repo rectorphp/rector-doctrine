@@ -37,7 +37,7 @@ class ToManyIntersection
      * @ORM\OneToMany(targetEntity="TrainingTerm", mappedBy="training")
      * @var Collection<TrainingTerm>
      */
-    private \Doctrine\Common\Collections\Collection $training;
+    private Collection $training;
 }
 
 ?>

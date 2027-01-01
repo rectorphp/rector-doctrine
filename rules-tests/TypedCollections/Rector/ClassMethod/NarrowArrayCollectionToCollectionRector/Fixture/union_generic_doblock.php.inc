@@ -19,11 +19,12 @@ final class UnionGenericDocblock
 namespace Rector\Doctrine\Tests\TypedCollections\Rector\ClassMethod\NarrowArrayCollectionToCollectionRector\Fixture;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 final class UnionGenericDocblock
 {
     /**
-     * @var \Doctrine\Common\Collections\Collection<string>|string[]
+     * @var Collection<string>|string[]
      */
     private $items;
 }

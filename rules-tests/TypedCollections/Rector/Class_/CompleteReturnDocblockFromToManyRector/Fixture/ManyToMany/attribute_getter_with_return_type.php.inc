@@ -35,7 +35,7 @@ final class Trainer
     private $trainings;
 
     /**
-     * @return \Doctrine\Common\Collections\Collection<int, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompleteReturnDocblockFromToManyRector\Source\Training>
+     * @return Collection<int, Training>
      */
     public function getTrainings(): Collection
     {

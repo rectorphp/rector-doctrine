@@ -21,11 +21,12 @@ final class ArrayCollectionGeneric
 namespace Rector\Doctrine\Tests\TypedCollections\Rector\ClassMethod\NarrowArrayCollectionToCollectionRector\Fixture;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 final class ArrayCollectionGeneric
 {
     /**
-     * @return \Doctrine\Common\Collections\Collection<int, string>
+     * @return Collection<int, string>
      */
     public function someMethod()
     {

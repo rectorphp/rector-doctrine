@@ -47,18 +47,18 @@ class WithIndexByGuid
 {
     /**
      * @ORM\OneToMany(targetEntity=TrainingWithGuidId::class, mappedBy="trainer", indexBy="id")
-     * @var \Doctrine\Common\Collections\Collection<string, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Source\TrainingWithGuidId>
+     * @var Collection<string, TrainingWithGuidId>
      */
     private $trainings = [];
 
     /**
-     * @var \Doctrine\Common\Collections\Collection<string, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Source\TrainingWithGuidId>
+     * @var Collection<string, TrainingWithGuidId>
      */
     #[ORM\OneToMany(targetEntity: TrainingWithGuidId::class, mappedBy: 'trainer', indexBy: 'code')]
     private $codeTrainings = [];
 
     /**
-     * @var \Doctrine\Common\Collections\Collection<string, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Source\TrainingWithGuidId>
+     * @var Collection<string, TrainingWithGuidId>
      */
     #[ORM\OneToMany(targetEntity: TrainingWithGuidId::class, mappedBy: 'trainer', indexBy: 'slug')]
     private $slugTrainings = [];

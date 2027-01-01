@@ -28,6 +28,7 @@ class OdmToMany
 namespace Rector\Doctrine\Tests\TypedCollections\Rector\Property\TypedPropertyFromToManyRelationTypeRector\Fixture\ODM;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Rector\Doctrine\Tests\TypedCollections\Rector\Property\TypedPropertyFromToManyRelationTypeRector\Source\TrainingTerm;
 
 /**
@@ -38,7 +39,7 @@ class OdmToMany
     /**
      * @\Doctrine\ODM\MongoDB\Mapping\Annotations\ReferenceMany(targetDocument="TrainingTerm")
      */
-    private \Doctrine\Common\Collections\Collection $products;
+    private Collection $products;
 
     public function __construct()
     {

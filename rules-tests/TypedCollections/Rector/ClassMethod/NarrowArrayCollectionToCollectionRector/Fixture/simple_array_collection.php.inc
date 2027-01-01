@@ -22,11 +22,12 @@ final class SimpleArrayCollection
 namespace Rector\Doctrine\Tests\TypedCollections\Rector\ClassMethod\NarrowArrayCollectionToCollectionRector\Fixture;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 final class SimpleArrayCollection
 {
     /**
-     * @return \Doctrine\Common\Collections\Collection
+     * @return Collection
      */
     public function someMethod()
     {

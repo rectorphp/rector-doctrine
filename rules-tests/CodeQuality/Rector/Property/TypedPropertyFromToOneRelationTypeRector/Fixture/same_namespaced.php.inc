@@ -33,7 +33,7 @@ class DoctrineRelationTargetEntitySameNamespace
     /**
      * @ORM\OneToOne(targetEntity="DoctrineRelated")
      */
-    private ?\Rector\Doctrine\Tests\CodeQuality\Rector\Property\TypedPropertyFromToOneRelationTypeRector\Fixture\DoctrineRelated $related = null;
+    private ?DoctrineRelated $related = null;
 }
 
 ?>

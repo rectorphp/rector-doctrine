@@ -34,12 +34,13 @@ namespace Rector\Doctrine\Tests\Orm38\Rector\Class_\TypedExpressionToExpressionW
 
 use Doctrine\DBAL\Types\Type;
 use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Query\AST\ExpressionWithReturnType;
 use Doctrine\ORM\Query\AST\Functions\FunctionNode;
 use Doctrine\ORM\Query\AST\TypedExpression;
 use Doctrine\ORM\Query\Parser;
 use Doctrine\ORM\Query\SqlWalker;
 
-final class TypedExpressionFunction extends FunctionNode implements \Doctrine\ORM\Query\AST\ExpressionWithReturnType
+final class TypedExpressionFunction extends FunctionNode implements ExpressionWithReturnType
 {
     public function getSql(SqlWalker $sqlWalker): string
     {

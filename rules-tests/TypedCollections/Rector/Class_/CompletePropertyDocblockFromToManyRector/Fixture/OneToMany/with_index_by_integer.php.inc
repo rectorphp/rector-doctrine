@@ -35,7 +35,7 @@ class WithIndexByInteger
 {
     /**
      * @ORM\OneToMany(targetEntity=TrainingWithIntegerId::class, mappedBy="trainer", "indexBy"="id")
-     * @var \Doctrine\Common\Collections\Collection<int, \Rector\Doctrine\Tests\TypedCollections\Rector\Class_\CompletePropertyDocblockFromToManyRector\Source\TrainingWithIntegerId>
+     * @var Collection<int, TrainingWithIntegerId>
      */
     private $trainings = [];
 }

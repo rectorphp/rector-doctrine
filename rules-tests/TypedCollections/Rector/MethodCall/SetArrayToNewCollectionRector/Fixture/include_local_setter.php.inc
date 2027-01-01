@@ -31,6 +31,7 @@ namespace Rector\Doctrine\Tests\TypedCollections\Rector\MethodCall\SetArrayToNew
 
 use Rector\Doctrine\Tests\TypedCollections\Rector\MethodCall\SetArrayToNewCollectionRector\Source\ItemType;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\Common\Collections\ArrayCollection;
 
 final class IncludeLocalSetter
 {
@@ -38,7 +39,7 @@ final class IncludeLocalSetter
     {
         $someVariable = [new ItemType(), new ItemType()];
 
-        $this->setItems(new \Doctrine\Common\Collections\ArrayCollection($someVariable));
+        $this->setItems(new ArrayCollection($someVariable));
     }
 
     public function setItems(Collection $collection)

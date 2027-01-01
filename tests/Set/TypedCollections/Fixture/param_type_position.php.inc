@@ -28,8 +28,8 @@ final class ParamTypePosition
 
 namespace Rector\Doctrine\Tests\Set\TypedCollections\Fixture;
 
-use Doctrine\Common\Collections\Collection;
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ODM\MongoDB\DocumentManager;
 
 final class ParamTypePosition

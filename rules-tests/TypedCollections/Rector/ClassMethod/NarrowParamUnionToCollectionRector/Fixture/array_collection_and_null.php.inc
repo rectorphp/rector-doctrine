@@ -22,11 +22,12 @@ final class ArrayCollectionAndNull
 namespace Rector\Doctrine\Tests\TypedCollections\Rector\ClassMethod\NarrowParamUnionToCollectionRector\Fixture;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 final class ArrayCollectionAndNull
 {
     /**
-     * @param \Doctrine\Common\Collections\Collection|null $items
+     * @param Collection|null $items
      */
     public function someMethod($items)
     {

@@ -24,6 +24,7 @@ final class NativeParamTypeDeclaration
 namespace Rector\Doctrine\Tests\TypedCollections\Rector\ClassMethod\NarrowArrayCollectionToCollectionRector\Fixture;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 final class NativeParamTypeDeclaration
 {
@@ -32,7 +33,7 @@ final class NativeParamTypeDeclaration
     /**
      * @param \Doctrine\Common\Collections\Collection<int, string> $items
      */
-    public function someMethod(\Doctrine\Common\Collections\Collection $items): void
+    public function someMethod(Collection $items): void
     {
         $this->items = $items;
     }

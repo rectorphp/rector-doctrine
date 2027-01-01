@@ -18,10 +18,11 @@ final class ArrayCollectionInUnion
 namespace Rector\Doctrine\Tests\TypedCollections\Rector\ClassMethod\NarrowArrayCollectionToCollectionRector\Fixture;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 final class ArrayCollectionInUnion
 {
-    public function someMethod(\Doctrine\Common\Collections\Collection|array $items)
+    public function someMethod(Collection|array $items)
     {
     }
 }

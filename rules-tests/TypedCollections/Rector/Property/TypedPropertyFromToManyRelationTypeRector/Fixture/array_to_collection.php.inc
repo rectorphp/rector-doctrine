@@ -37,7 +37,7 @@ class ArrayToCollection
      * @ORM\OneToMany(targetEntity="Pehapkari\Training\Entity\TrainingTerm", mappedBy="training")
      * @var Collection<TrainingTerm>
      */
-    private \Doctrine\Common\Collections\Collection $training;
+    private Collection $training;
 }
 
 ?>

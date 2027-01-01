@@ -36,7 +36,7 @@ final class WithDefaultsArray
      */
     public $items;
 
-    public function setItems(\Doctrine\Common\Collections\Collection $items)
+    public function setItems(Collection $items)
     {
         $this->items = $items;
     }
